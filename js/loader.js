@@ -75,7 +75,7 @@ const FILES = [
   "features/emoji.js",
   "main.js"
 ];
-const VER = "1"; // change this number when you update files, so browsers fetch the new versions
+const VER = "2"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));
@@ -91,6 +91,7 @@ try {
   }
 } catch (e) {
   console.error(e);
+  if (window.splashReady) window.splashReady();
   const el = document.getElementById("ae");
   if (el) el.textContent = "Could not start the app. Check your internet and refresh.";
 }
