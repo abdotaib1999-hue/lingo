@@ -1,0 +1,8 @@
+# Never commit secrets
+*adminsdk*.json
+*.pem
+.env
+.env.*
+.dev.vars
+node_modules/
+.DS_Store
