@@ -34,12 +34,12 @@ header{position:relative;z-index:6;margin:calc(env(safe-area-inset-top) + 8px) 1
 .rx{cursor:pointer}
 .badge{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--ac);color:#fff;font-size:12px;font-weight:700;line-height:22px;text-align:center}
 .b.nxt .tm{display:block}.b.nxt:not(.me) .tm{display:none}
-#mnu .card{max-height:90vh;overflow:auto;text-align:start}.inf .av{width:84px;height:84px;font-size:30px;margin:0 auto}.inf small{display:block}
+#mnu .card{max-height:90vh;overflow:auto;text-align:start}.inf .av{width:84px;height:84px;font-size:32px;margin:0 auto}.inf small{display:block}
 .tg{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 4px;font-weight:600}.tg input{width:auto}
 .swr{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
 .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:zoom-in}
-.ag{display:flex;justify-content:space-around;gap:10px}.ag button{width:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600}.ag button+button{margin-top:0!important}.ag .ib{width:52px;height:52px}
-.kp{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin:10px 0}.kp button{width:72px!important;height:72px;border-radius:50%;font-size:26px;font-weight:600;background:var(--gl2);border:1px solid var(--glb)}.kp button+button{margin-top:0!important}
+.ag{display:flex;justify-content:space-around;gap:10px}.ag button{width:auto!important;display:flex!important;flex-direction:column;align-items:center;gap:6px;font-size:14px;font-weight:600}.ag button+button{margin-top:0!important}.ag .ib{width:52px;height:52px}
+.kp{display:grid;grid-template-columns:repeat(3,72px);gap:14px;justify-content:center;margin:10px 0}.kp button{width:72px!important;height:72px;border-radius:50%;font-size:24px;font-weight:600;background:var(--gl2);border:1px solid var(--glb)}.kp button+button{margin-top:0!important}
 .dotp{width:14px;height:14px;border-radius:50%;border:2px solid var(--ac)}.dotp.f{background:var(--ac)}
 #att{z-index:12}#intro{z-index:30}#vw{z-index:20}
 .sn2{font-size:12px;font-weight:700;color:var(--ac);margin-bottom:2px}
