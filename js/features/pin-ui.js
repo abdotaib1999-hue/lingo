@@ -2,7 +2,7 @@
 /* js/features/pin-ui.js - Pin UI "Add Member" card ported to plain JS (Create New Group). */
 
 const PinAdd=(()=>{
-const mo=window.Motion||{},animate=mo.animate||(()=>({then:r=>{setTimeout(r,0)}})),stagger=mo.stagger||(()=>0);
+const mo=window.Motion||{},RM=!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches),a0=mo.animate||(()=>({then:r=>{setTimeout(r,0)}})),animate=RM?(el,kf,o)=>a0(el,kf,{duration:0}):a0,stagger=mo.stagger||(()=>0);
 const EASE=[.22,1,.36,1],OUT={duration:.42,ease:EASE},QUICK={duration:.22,ease:EASE},SPRING={type:"spring",stiffness:320,damping:30,mass:.9},SNAP={type:"spring",stiffness:650,damping:24,mass:.6};
 const settle=(a,ms)=>Promise.race([new Promise(r=>a.then(r)),new Promise(r=>setTimeout(r,ms))]);
 const commit=(el,st)=>{if(el)Object.assign(el.style,st)};
@@ -19,12 +19,12 @@ return function PinAdd(host,onCreate,opts={}){
 <div class="pmem__shell"><div class="pmem__card"><button class="pmem__head" type="button" aria-expanded="false"><span class="pmem__title"></span><span class="pmem__chevron">${SV}<path d="m18 15-6-6-6 6"/></svg></span></button>
 <div class="pmem__body"><div class="pmem__search"><input class="pmem__searchInput pmem__nameIn" maxlength="40" autocomplete="off"></div>
 <div class="pmem__search"><svg class="pmem__searchIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="pmem__searchInput pmem__qIn" type="search" autocomplete="off" spellcheck="false"><button class="pmem__searchClear" type="button" hidden aria-label="Clear search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></div>
-<p class="pmem__msg"></p><ul class="pmem__list" aria-live="polite"></ul>
+<p class="pmem__msg" role="alert"></p><ul class="pmem__list" aria-live="polite"></ul>
 <div class="pmem__action"><div class="pmem__actionIn"><div class="pmem__stack"></div><span class="pmem__count"></span><button class="pmem__cta" type="button"><span class="pmem__ctaText"></span><span class="pmem__ctaCheck"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span></button></div></div></div></div>
 <div class="pmem__foot"><button class="pmem__all" type="button"></button><div class="pmem__nav"><button type="button" data-nav="-1" aria-label="Previous">${SV}<path d="m15 18-6-6 6-6"/></svg></button><button type="button" data-nav="1" aria-label="Next">${SV}<path d="m9 18 6-6-6-6"/></svg></button></div></div><div class="pmem__fly" aria-hidden="true"></div></div>`;
  host.replaceChildren(root);
  const Q=s=>root.querySelector(s),shell=Q(".pmem__shell"),head=Q(".pmem__head"),chev=Q(".pmem__chevron"),body=Q(".pmem__body"),list=Q(".pmem__list"),bar=Q(".pmem__action"),stack=Q(".pmem__stack"),count=Q(".pmem__count"),cta=Q(".pmem__cta"),ctaText=Q(".pmem__ctaText"),check=Q(".pmem__ctaCheck"),fly=Q(".pmem__fly"),nameIn=Q(".pmem__nameIn"),qIn=Q(".pmem__qIn"),clr=Q(".pmem__searchClear"),msg=Q(".pmem__msg"),all=Q(".pmem__all"),prev=Q('[data-nav="-1"]'),next=Q('[data-nav="1"]');
- Q(".pmem__title").textContent=_("Create New Group");nameIn.placeholder=_("Group name");qIn.placeholder=_("Search friends");all.textContent=_("View all friends");ctaText.textContent=_("Create group");
+ Q(".pmem__title").textContent=_("Create New Group");nameIn.placeholder=_("Group name");qIn.placeholder=_("Search friends");nameIn.setAttribute("aria-label",_("Group name"));qIn.setAttribute("aria-label",_("Search friends"));all.textContent=_("View all friends");ctaText.textContent=_("Create group");
  /* ---- the gooey + / - toggle ---- */
  function setToggle(btn,on,animated=true){
   const fill=btn.querySelector(".pmem__fill"),sign=btn.querySelector(".pmem__sign"),barV=btn.querySelector(".pmem__barV"),ring=btn.querySelector(".pmem__ring"),blobs=btn.querySelectorAll(".pmem__blob");
