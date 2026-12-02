@@ -8,7 +8,7 @@ const _=s=>DICT[UIL]?.[s]||s,EN=new Set(T.map(r=>r[0])),reg=[];
 const loc=()=>me?bcp(me.lang):undefined;
 
 const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3){const s=c.nodeValue.trim();if(EN.has(s))reg.push({n:c,s})}
- else if(c.nodeType===1&&!["SCRIPT","STYLE"].includes(c.tagName)){for(const a of["placeholder","title"]){const v=c.getAttribute(a);if(EN.has(v))reg.push({n:c,a,s:v})}walk(c)}}};
+ else if(c.nodeType===1&&!["SCRIPT","STYLE"].includes(c.tagName)){for(const a of["placeholder","title","aria-label"]){const v=c.getAttribute(a);if(EN.has(v))reg.push({n:c,a,s:v})}walk(c)}}};
 
 const setUI=l=>{UIL=base(l||"en").toUpperCase();document.documentElement.lang=UIL.toLowerCase();document.documentElement.dir=UIL==="AR"?"rtl":"ltr";reg.forEach(r=>{const t=_(r.s);r.a?r.n.setAttribute(r.a,t):r.n.nodeValue=t})};
 
