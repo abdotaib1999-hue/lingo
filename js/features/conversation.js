@@ -9,7 +9,7 @@ const post=bx=>{const a=[...bx.children];a.forEach((e,i)=>{const f=e.dataset.f;e
  if(f===uid&&e.dataset.t){const tm=e.querySelector(".tm");if(tm)tm.textContent=hm(+e.dataset.t)+(e.dataset.ed?" · "+_("edited"):"")+" "+(cur?.seen>=+e.dataset.t?"✓✓":"✓")}})};
 
 async function open(c,o){
- cur={id:c.id,o,blocked:"",group:!!c.group,members:c.members||[],admin:c.admin,name:c.name};if(c.group)await Promise.all(c.members.map(user));replyTo=null;$("#rp").hidden=true;$("#ty").hidden=true;$("#tip").hidden=!!PR.tip;show("chat");applyChat(c.id);$("#cn").textContent=o.name;hdr();unP?.();unP=c.group?null:onSnapshot(doc(db,"users",o.id),s=>{if(s.exists()){U[o.id]={...U[o.id],id:o.id,...s.data()};hdr()}},()=>{});$("#cav").replaceChildren(av(o));$("#msgs").replaceChildren();$("#emo").classList.remove("on");
+ cur={id:c.id,o,blocked:"",group:!!c.group,members:c.members||[],admin:c.admin,name:c.name};if(c.group)await Promise.all(c.members.map(user));replyTo=null;$("#rp").hidden=true;$("#ty").hidden=true;$("#tip").hidden=!!PR.tip;show("chat");applyChat(c.id);$("#cn").textContent=o.name;hdr();unP?.();unP=c.group?null:onSnapshot(doc(db,"users",o.id),s=>{if(s.exists()){U[o.id]={...U[o.id],id:o.id,...s.data()};hdr()}},()=>{});$("#cav").replaceChildren(av(o));$("#msgs").replaceChildren();restoreDraft(c.id);$("#emo").classList.remove("on");
  const cref=doc(db,"chats",c.id),seen=()=>updateDoc(cref,{["seen."+uid]:serverTimestamp(),["unread."+uid]:0}).catch(()=>{});
  getDocs(query(collection(db,"chats",c.id,"photos"),where("expireAt","<",Timestamp.now()))).then(s=>s.forEach(d=>d.data().from===uid&&deleteDoc(d.ref))).catch(()=>{});
  let first=true,n=50,keep=0,shown=0,tm;unT?.();
@@ -66,7 +66,7 @@ async function photo(pid,img,b,cid){
 
 async function send(img,extra){
  if(editRef){const t=$("#tx").value.trim();if(t){try{await updateDoc(editRef,{text:t,edited:true,lang:me.lang,tr:deleteField(),src:deleteField()})}catch{}}editRef=null;$("#tx").value="";setSd();$("#rp").hidden=true;return}
- const text=$("#tx").value.trim();if(!cur||(!text&&!img&&!extra))return;$("#tx").value="";setSd();$("#emo").classList.remove("on");
+ const text=$("#tx").value.trim();if(!cur||(!text&&!img&&!extra))return;$("#tx").value="";setSd();clearDraft(cur&&cur.id);$("#emo").classList.remove("on");
  const cid=cur.id,grp=cur.group,mm=cur.mutedMap||{},others=grp?cur.members.filter(x=>x!==uid):[cur.o.id],gname=cur.name;let pid=null;
  try{if(img){pid=doc(collection(db,"chats",cid,"photos")).id;
    await setDoc(doc(db,"chats",cid,"photos",pid),{from:uid,data:img,expireAt:Timestamp.fromMillis(Date.now()+15*864e5)})}
@@ -104,6 +104,6 @@ $("#mn").onclick=()=>{$("#blk").textContent=cur.blocked===uid?_("Unblock"):_("Bl
 
 $("#mx").onclick=()=>$("#mnu").hidden=true;
 
-$("#blk").onclick=async()=>{await updateDoc(doc(db,"chats",cur.id),{blocked:cur.blocked===uid?deleteField():uid}).catch(()=>{});$("#mnu").hidden=true};
+$("#blk").onclick=async()=>{if(cur.blocked!==uid&&!await confirmAsk(_("Block")+" "+cur.o.name+"?",_("They won't be able to message you. You can unblock them later."),_("Block")+" "+cur.o.name))return;await updateDoc(doc(db,"chats",cur.id),{blocked:cur.blocked===uid?deleteField():uid}).catch(()=>{});$("#mnu").hidden=true};
 
-$("#rm").onclick=async()=>{await updateDoc(doc(db,"chats",cur.id),{["hidden."+uid]:serverTimestamp()}).catch(()=>{});$("#mnu").hidden=true;home()};
+$("#rm").onclick=async()=>{if(!await confirmAsk(_("Remove this chat from your list?"),_("It comes back if they message you."),_("Remove chat")))return;await updateDoc(doc(db,"chats",cur.id),{["hidden."+uid]:serverTimestamp()}).catch(()=>{});$("#mnu").hidden=true;home()};
