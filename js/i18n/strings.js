@@ -61,7 +61,8 @@ const T=[
 ["Edit"],["edited"],["Editing message"],["Online"],["Last seen"],["Privacy"],["Friends can see when you are online."],["Show when I'm online"],["Notifications on this device"],
 ["Create New Group"],["Search friends"],["View all friends"],["Group created"],["selected"],["No friends match your search."],["Add a friend"],
 ["Email or password wrong."],["Too many attempts. Try again later."],["No connection. Check your internet."],["Password must be at least 6 characters."],["Could not create the account. Check your details and try again."],["Something went wrong. Try again."],["Enter a valid email address."],
-["Login to your account"],["Enter your email below to login to your account"],["Sign Up"],["Forgot your password?"],["Login"],["Login with Google"],["Create your account"],["Enter your details below to get started"],["Log in"],["At least 6 characters."],["Chat in your own language."],["Enter your email and password."]
+["Login to your account"],["Enter your email below to login to your account"],["Sign Up"],["Forgot your password?"],["Login"],["Login with Google"],["Create your account"],["Enter your details below to get started"],["Log in"],["At least 6 characters."],["Chat in your own language."],["Enter your email and password."],
+["Delete this message?"],["This can't be undone."],["Delete message"],["They won't be able to message you. You can unblock them later."],["Remove this chat from your list?"],["It comes back if they message you."],["Remove chat"],["Remove from group?"],["Leave this group?"],["You won't get new messages from it."],["Share"],["Username"]
 ];
 
 const DICT={PT:{},FR:{},DE:{}};
