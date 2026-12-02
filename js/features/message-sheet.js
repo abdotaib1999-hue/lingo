@@ -11,7 +11,7 @@ function openMsg({d,m,x,mine,rep,cid}){const sh=$("#ms"),mr=m.rx?.[uid];
  if(x&&!mine)item("Listen","vol",()=>speak(x.textContent));
  if(m.text)item("Copy","copy",()=>{try{navigator.clipboard.writeText(m.text)}catch{}});
  if(mine&&m.text)item("Edit","edit",()=>startEdit(d,m));
- if(mine)item("Delete","trash",()=>{deleteDoc(d.ref);if(m.img)deleteDoc(doc(db,"chats",cid,"photos",m.img))},true);
+ if(mine)item("Delete","trash",()=>confirmAsk(_("Delete this message?"),_("This can't be undone."),_("Delete message")).then(ok=>{if(ok){deleteDoc(d.ref);if(m.img)deleteDoc(doc(db,"chats",cid,"photos",m.img))}}),true);
  sh.hidden=false};
 
 $("#ms").onclick=e=>{if(e.target.id==="ms")$("#ms").hidden=true};
