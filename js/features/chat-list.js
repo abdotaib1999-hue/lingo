@@ -2,7 +2,7 @@
 /* js/features/chat-list.js - Home screen: friends card, chips, chat list, tab bar, friend requests, invite link. */
 
 function home(){
- setUI(me.lang);fetchUI(me.lang);lockCheck();watchInv();beat();if(!PR.intro&&$("#intro").hidden)showIntro();show("home");cur=null;unM?.();unC?.();unT?.();unP?.();
+ setUI(me.lang);fetchUI(me.lang);lockCheck();watchInv();beat();if(!PR.intro&&$("#intro").hidden)showIntro();show("home");if(!$("#list").children.length)$("#list").replaceChildren(...skeleton());cur=null;unM?.();unC?.();unT?.();unP?.();
  $("#bell").hidden=typeof Notification!=="undefined"&&Notification.permission==="granted"&&!PR.pushOff;
  unC=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),async s=>{
   const cs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updated?.seconds||9e9)-(a.updated?.seconds||9e9)).filter(c=>{const hs=c.hidden?.[uid]?.seconds;return!(hs&&(c.updated?.seconds||0)<=hs)});
@@ -63,10 +63,14 @@ function applyFilter(){const q=SQ;let head=null,vis=0;
 
 function layout(){const L2=$("#list"),rs=[...L2.querySelectorAll(".row")],pins=PR.pins||[],pr=rs.filter(r=>pins.includes(r.dataset.id)),ot=rs.filter(r=>!pins.includes(r.dataset.id)),mk=t=>h("div","sc",_(t)),kids=[];
  if(pr.length)kids.push(mk("Pinned"),...pr);kids.push(mk("All chats"),...ot);
- L2.replaceChildren(...(rs.length?kids:[Object.assign(h("p","mu",_("No chats yet. Add a friend by username or share your invite link.")),{style:"padding:20px"})]));
+ L2.replaceChildren(...(rs.length?kids:[emptyChats()]));
  $("#c1").textContent=rs.filter(r=>r.dataset.u==="1").length||"";$("#c2").textContent=rs.filter(r=>r.dataset.g==="1").length||"";applyFilter()};
 
 function drawFriends(){const box=$("#frs"),ad=h("button","fr add"),ai=h("div","av");ai.innerHTML=svgi("plus");ad.append(ai,h("span","",_("Add")));ad.onclick=openAdd;
  box.replaceChildren(ad,...FR.slice(0,8).map(f=>{const b=h("button","fr"),l=(f.lang||"").split("-")[0];b.dataset.o=f.id;b.append(avw(f,isOn(f)),h("span","fn",(f.name||"").split(" ")[0]),h("small","fl",l));b.onclick=()=>open(FC[f.id],f);return b}))};
 
 $("#pin").onchange=()=>{const a=new Set(PR.pins||[]);$("#pin").checked?a.add(cur.id):a.delete(cur.id);PR.pins=[...a];savePR();layout()};
+
+function emptyChats(){const d=h("div","empty"),b=h("button","btn",_("Add a friend"));b.type="button";b.onclick=openAdd;
+ d.append(h("p","mu",_("No chats yet. Add a friend by username or share your invite link.")),b);return d}
+function skeleton(){return[0,1,2,3].map(()=>{const r=h("div","row sk"),t=h("div","sk-t");r.setAttribute("aria-hidden","true");t.append(h("i"),h("i"));r.append(h("span","sk-c"),t);return r})}
