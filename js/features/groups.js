@@ -3,10 +3,10 @@
 
 function renderGroup(){const g=$("#gi");g.replaceChildren();if(!cur.group)return;const adm=cur.admin===uid;
  cur.members.forEach(id=>{const u=U[id]||{name:"…"},r=h("div","gm");r.append(av(u),h("span","",u.name+(id===cur.admin?" · "+_("Admin"):"")));
-  if(adm&&id!==uid){const x=h("i","","✕");x.onclick=()=>updateDoc(doc(db,"chats",cur.id),{members:arrayRemove(id)}).then(()=>{cur.members=cur.members.filter(y=>y!==id);renderGroup()}).catch(()=>{});r.append(x)}g.append(r)});
+  if(adm&&id!==uid){const x=h("i","","✕");x.onclick=async()=>{if(!await confirmAsk(_("Remove from group?"),u.name,_("Remove")))return;updateDoc(doc(db,"chats",cur.id),{members:arrayRemove(id)}).then(()=>{cur.members=cur.members.filter(y=>y!==id);renderGroup()}).catch(()=>{})};r.append(x)}g.append(r)});
  const btn=(t,f)=>{const b=h("button","btn alt",_(t));b.onclick=f;g.append(b)};
- if(adm){btn("Add members",()=>pick("add"));btn("Rename group",async()=>{const n=prompt(_("New group name"),cur.name);if(n&&n.trim())await updateDoc(doc(db,"chats",cur.id),{name:n.trim().slice(0,40)}).catch(()=>{})})}
- btn("Leave group",async()=>{const rest=cur.members.filter(x=>x!==uid),u={members:rest};if(cur.admin===uid&&rest.length)u.admin=rest[0];try{await updateDoc(doc(db,"chats",cur.id),u);$("#mnu").hidden=true;home()}catch{}})};
+ if(adm){btn("Add members",()=>pick("add"));btn("Rename group",async()=>{const n=await askText(_("New group name"),cur.name,_("Save"));if(n&&n.trim())await updateDoc(doc(db,"chats",cur.id),{name:n.trim().slice(0,40)}).catch(()=>{})})}
+ btn("Leave group",async()=>{if(!await confirmAsk(_("Leave this group?"),_("You won't get new messages from it."),_("Leave group")))return;const rest=cur.members.filter(x=>x!==uid),u={members:rest};if(cur.admin===uid&&rest.length)u.admin=rest[0];try{await updateDoc(doc(db,"chats",cur.id),u);$("#mnu").hidden=true;home()}catch{}})};
 
 let pmode="new";
 
