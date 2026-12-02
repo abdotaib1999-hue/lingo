@@ -3,13 +3,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#D2E8FC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161b25" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>Lingo</title>
-<link rel="stylesheet" href="css/splash.css?v=3">
-<link rel="stylesheet" href="css/base.css?v=3">
-<link rel="stylesheet" href="css/theme-glass.css?v=3">
-<link rel="stylesheet" href="css/theme-chatloop.css?v=3">
-<link rel="stylesheet" href="css/features.css?v=3">
-<link rel="stylesheet" href="css/pinui.css?v=3">
-<link rel="stylesheet" href="css/login.css?v=3">
+<link rel="stylesheet" href="css/splash.css?v=4">
+<link rel="stylesheet" href="css/base.css?v=4">
+<link rel="stylesheet" href="css/theme-glass.css?v=4">
+<link rel="stylesheet" href="css/theme-chatloop.css?v=4">
+<link rel="stylesheet" href="css/features.css?v=4">
+<link rel="stylesheet" href="css/pinui.css?v=4">
+<link rel="stylesheet" href="css/login.css?v=4">
+<link rel="stylesheet" href="css/a11y.css?v=4">
 </head>
 <body>
 <div class="sp" id="splash" aria-hidden="true">
@@ -19,7 +20,7 @@
 <div class="sp__word"><div class="sp__wm"><span class="sp__base"><span>Lingo</span><i></i></span><span class="sp__aur"><span>Lingo</span></span><span class="sp__dot"></span></div></div></div>
 <div class="sp__cap"><span class="sp__bounce"></span><span>Preparing your workspace</span></div>
 </div>
-<script src="js/splash.js?v=3"></script>
+<script src="js/splash.js?v=4"></script>
 <div class="app">
 
 <section id="auth"><div class="alog">
@@ -32,7 +33,7 @@
 </div><div class="afoot"><button class="shiny" id="si" type="button"><span class="shiny__t" id="sit">Login</span><span class="shiny__b"></span></button><button class="agoogle" id="g" type="button">Login with Google</button></div></div>
 </div></section>
 
-<section id="setup"><header><button class="ib" id="pb" title="Back" data-i="left" hidden></button><h2 id="st" style="flex:1"></h2></header>
+<section id="setup"><header><button aria-label="Back" class="ib" id="pb" title="Back" data-i="left" hidden></button><h2 id="st" style="flex:1"></h2></header>
 <div class="pad">
 <div id="hub" hidden>
 <button class="hb" data-s="name"><i data-i="user"></i><span>Name and photo</span><i data-i="chev"></i></button>
@@ -48,7 +49,9 @@
 <div class="sec" data-s="name" hidden>
 <p class="mu">Your photo and name are shown to your friends.</p>
 <label class="av pv" id="pv"><span id="pt">+</span><input id="pf" type="file" accept="image/*" hidden></label>
+<label class="flab" for="nm">Your name</label>
 <input id="nm" placeholder="Your name" maxlength="30">
+<label class="flab" for="usr">Username</label>
 <input id="usr" placeholder="Username (letters, numbers, _)" maxlength="20" autocapitalize="none">
 <button class="btn" id="sv1">Save</button>
 </div>
@@ -85,18 +88,18 @@
 <button class="btn" id="sv" hidden>Save</button>
 <p class="err" id="se"></p></div></section>
 
-<section id="home"><header><h1>Lingo<span class="wd">.</span></h1><button class="ib" id="ng" title="New group" data-i="users" hidden></button><button class="ib" id="bell" title="Turn on notifications" data-i="bell"></button><button class="ib" id="mb" title="Profile" data-i="user" hidden></button></header>
+<section id="home"><header><h1>Lingo<span class="wd">.</span></h1><button aria-label="New group" class="ib" id="ng" title="New group" data-i="users" hidden></button><button aria-label="Turn on notifications" class="ib" id="bell" title="Turn on notifications" data-i="bell"></button><button aria-label="Profile" class="ib" id="mb" title="Profile" data-i="user" hidden></button></header>
 <div class="hero"><div class="ht">Friends and languages</div><div class="frs" id="frs"></div>
 
-<p class="err" id="he"></p></div>
+<p class="err" id="he" role="alert"></p></div>
 <div class="chips" id="chips"><button class="ch on" data-f="all">All</button><button class="ch" data-f="unread">Unread <b class="cn" id="c1"></b></button><button class="ch" data-f="groups">Groups <b class="cn" id="c2"></b></button><button class="ch" data-f="muted">Muted</button></div>
 <div id="gbar" hidden style="padding:6px 16px 0;display:flex;justify-content:center"><button class="pmbtn" id="pmopen" type="button"><span class="pmbtn__card"><span class="pmbtn__t">Create New Group</span><span class="pmbtn__i" data-i="plus"></span></span></button></div><p class="mu" id="gempty" hidden style="padding:8px 20px">No groups yet. Tap Create New Group to start one.</p>
 <div id="invs"></div><div class="list" id="list"></div>
 <nav class="tabs"><button id="t1" class="on"><i data-i="msg"></i><span>Chats</span></button><button id="t2" aria-label="Groups"><i data-i="users"></i><span>Groups</span></button><button id="t3" aria-label="Profile"><i data-i="user"></i><span>Profile</span></button></nav></section>
 
-<section id="chat"><header><button class="ib" id="back" title="Back" data-i="left"></button><span id="cav"></span><div style="flex:1;min-width:0"><h2 id="cn"></h2><small class="mu" id="cl"></small></div><button class="ib" id="mn" title="More" data-i="info"></button></header>
-<div class="msgs" id="msgs"></div><p class="mu" id="ty" hidden style="padding:0 16px 6px"></p><p class="note" id="pz" hidden>Translation is paused (monthly limit reached). Showing original messages.</p><p class="note" id="tip" hidden style="cursor:pointer">Tip: short, clear sentences translate best. Hold a message for Reply, React and Listen. (Tap here to dismiss)</p><div class="emo" id="emo"></div><div class="rp" id="rp" hidden><span id="rpt"></span><button class="ib" id="rpx" title="Cancel reply" data-i="x"></button></div><p class="note" id="bk" hidden></p>
-<div class="bar" id="bar"><button class="ib" id="pl" title="Attach" data-i="plus"></button><input id="tx" placeholder="Message" autocomplete="off"><button class="ib" id="eb" title="Emoji" data-i="smile"></button><button class="ib" id="sd" style="background:var(--ac);color:#fff" title="Send" data-i="mic"></button></div></section>
+<section id="chat"><header><button aria-label="Back" class="ib" id="back" title="Back" data-i="left"></button><span id="cav"></span><div style="flex:1;min-width:0"><h2 id="cn"></h2><small class="mu" id="cl"></small></div><button aria-label="More" class="ib" id="mn" title="More" data-i="info"></button></header>
+<div class="msgs" id="msgs"></div><p class="mu" id="ty" hidden style="padding:0 16px 6px"></p><p class="note" id="pz" hidden>Translation is paused (monthly limit reached). Showing original messages.</p><p class="note" id="tip" hidden style="cursor:pointer">Tip: short, clear sentences translate best. Hold a message for Reply, React and Listen. (Tap here to dismiss)</p><div class="emo" id="emo"></div><div class="rp" id="rp" hidden><span id="rpt"></span><button aria-label="Cancel reply" class="ib" id="rpx" title="Cancel reply" data-i="x"></button></div><p class="note" id="bk" hidden></p>
+<div class="bar" id="bar"><button aria-label="Attach" class="ib" id="pl" title="Attach" data-i="plus"></button><input id="tx" aria-label="Message" placeholder="Message" autocomplete="off"><button aria-label="Emoji" class="ib" id="eb" title="Emoji" data-i="smile"></button><button aria-label="Send" class="ib" id="sd" style="background:var(--ac);color:#fff" title="Send" data-i="mic"></button></div></section>
 <div id="empty"><img src="assets/icons/icon.svg" alt="" width="88" height="88" style="border-radius:22px"><p class="mu">Select a chat to start talking</p></div>
 </div>
 <div class="sheet" id="qr" hidden><div class="card"><div id="qrimg"></div><p class="mu" style="margin-top:14px">Friends scan this to send you a chat request. Tap anywhere to close.</p></div></div>
@@ -116,12 +119,13 @@
 <input id="cam" type="file" accept="image/*" capture="environment" hidden><input id="ph" type="file" accept="image/*" hidden></div></div>
 <div class="sheet" id="intro" hidden><div class="card"><p id="it" style="font-size:18px;font-weight:600;margin:6px 0 16px"></p><div id="iw" class="swr" style="justify-content:center"></div><button class="btn" id="in" style="margin-top:14px"></button></div></div>
 <div class="sheet" id="lock" hidden style="background:var(--bg);z-index:99"><div class="card" style="background:transparent;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none"><img src="assets/icons/icon.svg" alt="" width="64" height="64" style="border-radius:16px"><p id="lt" style="font-size:18px;font-weight:600;margin:12px 0 6px"></p><div id="ld" class="swr" style="justify-content:center;margin-bottom:6px"></div><p class="err" id="le"></p><div id="kp" class="kp"></div><button class="btn alt" id="lf" hidden>Use fingerprint</button><button id="lo" class="mu" style="padding:10px" hidden>Forgot PIN? Sign out</button><button id="lc" class="mu" style="padding:10px" hidden>Cancel</button></div></div>
-<div class="sheet" id="grp" hidden><div class="card" style="text-align:start;max-height:88vh;overflow:auto"><h2 id="gt" style="margin-bottom:10px">New group</h2><input id="gn" placeholder="Group name" maxlength="40"><div id="gl" style="margin:10px 0"></div><p class="err" id="ge"></p><button class="btn" id="gc">Create group</button><button class="btn alt" id="gx">Cancel</button></div></div>
+<div class="sheet" id="grp" hidden><div class="card" style="text-align:start;max-height:88vh;overflow:auto"><h2 id="gt" style="margin-bottom:10px">New group</h2><input id="gn" aria-label="Group name" placeholder="Group name" maxlength="40"><div id="gl" style="margin:10px 0"></div><p class="err" id="ge"></p><button class="btn" id="gc">Create group</button><button class="btn alt" id="gx">Cancel</button></div></div>
 <div class="sheet" id="ms" hidden><div class="msheet"><div class="grab"></div><div class="mq" id="mq"></div><div class="rl">React</div><div class="remo" id="mr"></div><div id="ml"></div></div></div>
-<div class="toast" id="toast" hidden></div>
+<div class="sheet" id="cf" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="cft"><h2 id="cft"></h2><p class="mu" id="cfd"></p><input class="cfi" id="cfi" hidden aria-labelledby="cft" autocomplete="off" maxlength="40"><button class="btn danger" id="cfy" type="button"></button><button class="btn alt" id="cfn" type="button">Cancel</button></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 <div class="pmpop" id="pmpop" hidden><div class="pmpop__in" id="pmin"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script type="module" src="js/loader.js?v=3"></script>
+<script type="module" src="js/loader.js?v=4"></script>
 </body>
 </html>
