@@ -70,13 +70,12 @@ const FILES = [
   "features/pin-ui.js",
   "features/group-popup.js",
   "features/add-friend.js",
-  "features/dialogs.js",
   "features/presence.js",
   "features/notifications.js",
   "features/emoji.js",
   "main.js"
 ];
-const VER = "4"; // change this number when you update files, so browsers fetch the new versions
+const VER = "3"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));
