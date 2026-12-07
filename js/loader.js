@@ -76,6 +76,7 @@ const FILES = [
   "features/notifications.js",
   "features/profile-hub.js",
   "features/emoji.js",
+  "features/tab-bubble.js",
   "main.js"
 ];
 const VER = "5"; // change this number when you update files, so browsers fetch the new versions
