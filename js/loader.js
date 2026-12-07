@@ -79,7 +79,7 @@ const FILES = [
   "features/tab-bubble.js",
   "main.js"
 ];
-const VER = "5"; // change this number when you update files, so browsers fetch the new versions
+const VER = "6"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));
