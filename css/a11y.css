@@ -30,3 +30,18 @@
 @keyframes skel{to{background-position:-200% 0}}
 /* respect "reduce motion" everywhere */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+.tabs { position: relative; }
+
+.tbub {
+  position: absolute;
+  left: 0;
+  border-radius: 999px;
+  background: rgba(0, 122, 255, .16);
+  background: color-mix(in srgb, var(--ac) 18%, transparent);
+  pointer-events: none;
+  z-index: 0;
+  will-change: transform, width;
+}
+
+.tabs.has-bubble > button { position: relative; z-index: 1; }
+.tabs.has-bubble > button.on { background: transparent; box-shadow: none; }
