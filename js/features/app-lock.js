@@ -46,7 +46,7 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)lastHide=Da
 
 const bioOK=async()=>{try{return!!(window.PublicKeyCredential&&await PublicKeyCredential.isUserVerifyingPlatformAuthenticatorAvailable())}catch{return false}};
 
-async function lockUI(){const on=!!(PR.lock&&LS("lhash"));$("#lk").hidden=!editing;$("#invw").hidden=!editing;$("#lk").textContent=_(on?"Turn off app lock":"Set up app lock");$("#fpl").hidden=!editing||!on||!(await bioOK());$("#fpid").checked=!!LS("lcred")};
+async function lockUI(){const on=!!(PR.lock&&LS("lhash"));$("#lk").textContent=_(on?"Turn off app lock":"Set up app lock");$("#fpl").hidden=!on||!(await bioOK());$("#fpid").checked=!!LS("lcred")};
 
 $("#lk").onclick=()=>{if(PR.lock&&LS("lhash")){lmode="off";lock(_("Enter PIN"))}else{lmode="set1";lock(_("Create a 4-digit PIN"))}};
 

@@ -8,12 +8,14 @@ service cloud.firestore {
     match /users/{u} {
       allow read: if ok();
       allow create: if ok() && request.auth.uid == u;
+      allow delete: if ok() && request.auth.uid == u;
       allow update: if ok() && request.auth.uid == u && request.resource.data.username == resource.data.username;
     }
     // Usernames can be created once and never changed, so each one stays unique
     match /usernames/{n} {
       allow read: if ok();
       allow create: if ok() && request.resource.data.uid == request.auth.uid;
+      allow delete: if ok() && resource.data.uid == request.auth.uid;
     }
     // Group invitations: only the group admin can invite, only the invited person can answer
     match /invites/{i} {

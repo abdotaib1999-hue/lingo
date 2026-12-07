@@ -19,4 +19,4 @@ const lt=ts=>{const ms=ts?.toMillis?.(),l=ms&&dayLbl(ms);return!ms?"":l===_("Tod
 
 let tt=0;
 
-function toast(t){const e=$("#toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,1800)};
+function toast(t,undo){const e=$("#toast");e.textContent=t;if(undo){const b=h("button","",_("Undo"));b.type="button";b.onclick=()=>{undo();e.hidden=true};e.append(" ",b)}e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,undo?5000:1800)};

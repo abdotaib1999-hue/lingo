@@ -19,6 +19,8 @@ css/                       Styles, loaded in this order (later files override ea
   features.css             Switches, profile hub, reactions, presence
   pinui.css                Create New Group card and popup
   login.css                Login card and shiny button
+  profile.css              Profile tab pages
+  a11y.css                 Tap areas, focus rings, dialogs, empty states (loaded last)
   splash.css               Opening splash (loaded first)
 js/
   splash.js                Opening splash animation (starts at once, before the app loads)
@@ -28,6 +30,7 @@ js/
   i18n/                    languages, strings, i18n engine
   features/                one file per feature (auth, chat list, conversation, groups ...)
   main.js                  Starts the app, loaded last
+  (features/profile-hub.js is the Profile tab; features/dialogs.js has the confirm dialogs)
 worker/worker.js           Cloudflare Worker (paste into Cloudflare)
 firebase/firestore.rules   Database rules (paste into Firebase)
 PROJECT_CONTEXT.md         Architecture notes for developers

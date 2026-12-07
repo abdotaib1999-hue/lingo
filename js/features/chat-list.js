@@ -4,7 +4,7 @@
 function home(){
  setUI(me.lang);fetchUI(me.lang);lockCheck();watchInv();beat();if(!PR.intro&&$("#intro").hidden)showIntro();show("home");if(!$("#list").children.length)$("#list").replaceChildren(...skeleton());cur=null;unM?.();unC?.();unT?.();unP?.();
  $("#bell").hidden=typeof Notification!=="undefined"&&Notification.permission==="granted"&&!PR.pushOff;
- unC=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),async s=>{
+ unC=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),async s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));
   const cs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updated?.seconds||9e9)-(a.updated?.seconds||9e9)).filter(c=>{const hs=c.hidden?.[uid]?.seconds;return!(hs&&(c.updated?.seconds||0)<=hs)});
   FR=[];FC={};const rows=await Promise.all(cs.map(async c=>{const o=c.group?{id:c.id,name:c.name,group:true}:await user(c.members.find(x=>x!==uid));if(!c.group&&c.status==="active"){FR.push(o);FC[o.id]=c}return row(c,o)}));
   $("#list").replaceChildren(...rows);layout();drawFriends();refreshFriends();PM?.refresh();
@@ -31,7 +31,6 @@ async function request(un,e){e=e||{};e.textContent="";un=un.trim().replace(/^@/,
 
 const inviteUrl=()=>location.origin+location.pathname+"?add="+me.username;
 
-$("#inv").onclick=async()=>{await navigator.clipboard.writeText(inviteUrl());$("#inv").textContent=_("Copied!");setTimeout(()=>$("#inv").textContent=_("Copy invite link"),1500)};
 
 $("#qb").onclick=()=>{const q=qrcode(0,"M");q.addData(inviteUrl());q.make();$("#qrimg").innerHTML=q.createSvgTag({scalable:true});$("#qr").hidden=false};
 
@@ -53,7 +52,7 @@ $("#t1").onclick=()=>setFilter("all");
 
 $("#t2").onclick=()=>setFilter("groups");
 
-$("#t3").onclick=()=>openSetup(true,me);
+$("#t3").onclick=()=>openProfile();
 
 function applyFilter(){const q=SQ;let head=null,vis=0;
  [...$("#list").children].forEach(e=>{if(e.classList.contains("sc")){head=e;e._n=0;return}if(!e.classList.contains("row"))return;

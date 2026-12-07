@@ -21,4 +21,3 @@ $("#su").onclick=()=>setAuthMode(amode==="login"?"signup":"login");
 $("#fp").onclick=()=>{const e=$("#em").value.trim(),m=$("#ae");m.style.color="";if(!e)return m.textContent="Type your email above first.";
  sendPasswordResetEmail(auth,e).then(()=>{m.style.color="var(--mu)";m.textContent="If an account exists for that email, a reset link is on its way. Check spam too."}).catch(er=>{$("#ae").style.color="";$("#ae").textContent=er.code==="auth/invalid-email"?_("Enter a valid email address."):authMsg(er)})};
 
-$("#so").onclick=()=>signOut(auth);

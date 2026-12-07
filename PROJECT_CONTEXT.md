@@ -12,6 +12,10 @@ Keep this file current when the architecture changes.
 
 - **Opening splash.** `css/splash.css` and `js/splash.js` are linked straight from `index.html` (not through the loader) so the splash shows at once. `js/main.js` calls `window.splashReady()` when the first screen is ready; the splash then assembles the logo and fades out (at least ~3.5 s, longer if the app is slow; it gives up waiting after 20 s).
 
+- **Profile tab** is a hub of pages routed by the address bar: `#profile`, `#profile/account`, `#profile/look`, ... (`js/features/profile-hub.js`). Browser Back and the edge swipe move between pages; Back from the hub returns to the chat list. Account changes save as you go (name when you leave the field, language and photo at once).
+- **Delete account** removes `users/{uid}`, `usernames/{name}` and the Firebase sign-in (needs a sign-in within the last ~5 minutes; the rules allow owners to delete their own two documents). Chats and messages stay for the other person.
+- **Dialogs:** never use `alert`, `confirm` or `prompt`; use `askDialog`, `confirmAsk` or `askText` from `js/features/dialogs.js`.
+
 ## Load order (js/loader.js)
 
 config, core/firebase, core/utils, core/api, core/icons, i18n/languages, i18n/strings, i18n/i18n, core/state, core/users, then features: appearance, auth, login-card, profile, chat-list, conversation, composer, message-sheet, chat-settings, intro, app-lock, groups, pin-ui, group-popup, add-friend, presence, notifications, emoji, and last main.js (starts the sign-in listener).

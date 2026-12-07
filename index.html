@@ -3,14 +3,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#D2E8FC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161b25" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>Lingo</title>
-<link rel="stylesheet" href="css/splash.css?v=4">
-<link rel="stylesheet" href="css/base.css?v=4">
-<link rel="stylesheet" href="css/theme-glass.css?v=4">
-<link rel="stylesheet" href="css/theme-chatloop.css?v=4">
-<link rel="stylesheet" href="css/features.css?v=4">
-<link rel="stylesheet" href="css/pinui.css?v=4">
-<link rel="stylesheet" href="css/login.css?v=4">
-<link rel="stylesheet" href="css/a11y.css?v=4">
+<link rel="stylesheet" href="css/splash.css?v=5">
+<link rel="stylesheet" href="css/base.css?v=5">
+<link rel="stylesheet" href="css/theme-glass.css?v=5">
+<link rel="stylesheet" href="css/theme-chatloop.css?v=5">
+<link rel="stylesheet" href="css/features.css?v=5">
+<link rel="stylesheet" href="css/pinui.css?v=5">
+<link rel="stylesheet" href="css/login.css?v=5">
+<link rel="stylesheet" href="css/profile.css?v=5">
+<link rel="stylesheet" href="css/a11y.css?v=5">
 </head>
 <body>
 <div class="sp" id="splash" aria-hidden="true">
@@ -20,7 +21,7 @@
 <div class="sp__word"><div class="sp__wm"><span class="sp__base"><span>Lingo</span><i></i></span><span class="sp__aur"><span>Lingo</span></span><span class="sp__dot"></span></div></div></div>
 <div class="sp__cap"><span class="sp__bounce"></span><span>Preparing your workspace</span></div>
 </div>
-<script src="js/splash.js?v=4"></script>
+<script src="js/splash.js?v=5"></script>
 <div class="app">
 
 <section id="auth"><div class="alog">
@@ -33,60 +34,81 @@
 </div><div class="afoot"><button class="shiny" id="si" type="button"><span class="shiny__t" id="sit">Login</span><span class="shiny__b"></span></button><button class="agoogle" id="g" type="button">Login with Google</button></div></div>
 </div></section>
 
-<section id="setup"><header><button aria-label="Back" class="ib" id="pb" title="Back" data-i="left" hidden></button><h2 id="st" style="flex:1"></h2></header>
+<section id="setup"><header><h2 id="st" style="flex:1"></h2></header>
 <div class="pad">
-<div id="hub" hidden>
-<button class="hb" data-s="name"><i data-i="user"></i><span>Name and photo</span><i data-i="chev"></i></button>
-<button class="hb" data-s="lang"><i data-i="globe"></i><span>Language</span><i data-i="chev"></i></button>
-<button class="hb" data-s="look"><i data-i="sliders"></i><span>Appearance</span><i data-i="chev"></i></button>
-<button class="hb" data-s="notif"><i data-i="bell"></i><span>Notifications</span><i data-i="chev"></i></button>
-<button class="hb" data-s="lock"><i data-i="lock"></i><span>App lock</span><i data-i="chev"></i></button>
-<button class="hb" data-s="invite"><i data-i="share"></i><span>Invite friends</span><i data-i="chev"></i></button>
-<button class="hb" data-s="privacy"><i data-i="eye"></i><span>Privacy</span><i data-i="chev"></i></button>
-<button class="hb" data-s="about"><i data-i="info"></i><span>About</span><i data-i="chev"></i></button>
-<button class="btn alt" id="so" style="margin-top:8px">Sign out</button>
-</div>
-<div class="sec" data-s="name" hidden>
-<p class="mu">Your photo and name are shown to your friends.</p>
 <label class="av pv" id="pv"><span id="pt">+</span><input id="pf" type="file" accept="image/*" hidden></label>
 <label class="flab" for="nm">Your name</label>
 <input id="nm" placeholder="Your name" maxlength="30">
 <label class="flab" for="usr">Username</label>
 <input id="usr" placeholder="Username (letters, numbers, _)" maxlength="20" autocapitalize="none">
-<button class="btn" id="sv1">Save</button>
-</div>
-<div class="sec" data-s="lang" hidden>
-<p class="mu">Choose the language you read and write in.</p>
+<label class="flab" for="lg">Language</label>
 <select id="lg"></select>
-<button class="btn" id="sv2">Save</button>
-</div>
-<div class="sec" data-s="look" hidden>
-<p class="mu">Changes here apply right away.</p>
-<div id="sw" style="display:flex;gap:10px;flex-wrap:wrap"></div>
-<select id="ts"><option value="15">Small</option><option value="16">Normal</option><option value="18">Large</option></select>
-<label class="tg"><span>Show original under translations</span><input type="checkbox" id="both"></label>
-</div>
-<div class="sec" data-s="notif" hidden>
-<p class="mu" id="nt"></p>
-<label class="tg"><span>Notifications on this device</span><input type="checkbox" id="nsw"></label>
-</div>
-<div class="sec" data-s="lock" hidden>
-<button class="btn alt" id="lk">Set up app lock</button>
-<label class="tg" id="fpl" hidden><span>Unlock with fingerprint</span><input type="checkbox" id="fpid"></label>
-</div>
-<div class="sec" data-s="invite" hidden>
-<div id="invw" style="display:flex;gap:8px" hidden><button class="btn alt" id="inv">Copy invite link</button><button class="btn alt" id="qb" style="width:auto">QR code</button></div>
-</div>
-<div class="sec" data-s="privacy" hidden>
-<p class="mu">Friends can see when you are online.</p>
-<label class="tg"><span>Show when I'm online</span><input type="checkbox" id="shon"></label>
-</div>
-<div class="sec" data-s="about" hidden>
-<p class="mu">Lingo lets friends chat in their own languages.</p>
-<p class="mu">Animated emoji: Google Noto Emoji Animation (CC BY 4.0).</p>
-</div>
-<button class="btn" id="sv" hidden>Save</button>
+<button class="btn" id="sv">Save</button>
 <p class="err" id="se"></p></div></section>
+<section id="prof"><header><button class="ib" id="pfback" title="Back" data-i="left"></button><h2 id="pftt" tabindex="-1" style="flex:1">Profile</h2></header>
+<div class="pf-main">
+<section class="pf-v" id="pv-hub">
+<div class="pf-grp"><button class="pf-id" type="button" data-go="account"><span class="pf-av" id="pfid-av"></span><span class="pf-idt"><b id="pfid-n"></b><small id="pfid-s"></small></span><i data-i="chev"></i></button></div>
+<h3 class="pf-gt">Preferences</h3>
+<div class="pf-grp">
+<button class="pf-hb" type="button" data-go="look"><i data-i="sliders"></i><b>Appearance</b><small id="hs-look"></small><i data-i="chev"></i></button>
+<button class="pf-hb" type="button" data-go="notif"><i data-i="bell"></i><b>Notifications</b><small id="hs-notif"></small><i data-i="chev"></i></button>
+</div>
+<h3 class="pf-gt">Security and privacy</h3>
+<div class="pf-grp">
+<button class="pf-hb" type="button" data-go="lock"><i data-i="lock"></i><b>App lock</b><small id="hs-lock"></small><i data-i="chev"></i></button>
+<button class="pf-hb" type="button" data-go="privacy"><i data-i="eye"></i><b>Privacy</b><small id="hs-priv"></small><i data-i="chev"></i></button>
+</div>
+<h3 class="pf-gt">Share</h3>
+<div class="pf-grp">
+<button class="pf-hb" type="button" data-go="invite"><i data-i="share"></i><b>Invite friends</b><i data-i="chev"></i></button>
+<button class="pf-hb" type="button" data-go="about"><i data-i="info"></i><b>About</b><i data-i="chev"></i></button>
+</div>
+<div class="pf-grp pf-dg">
+<button class="pf-hb" type="button" id="pfso"><i data-i="logout"></i><b>Sign out</b></button>
+<button class="pf-hb" type="button" id="pfdel"><i data-i="trash"></i><b>Delete account</b></button>
+</div>
+</section>
+<section class="pf-v" id="pv-account" hidden>
+<div class="pf-av pf-pv" id="pfpv" aria-hidden="true"></div>
+<div class="pf-row2"><button class="btn alt" type="button" id="pfchg" style="width:auto">Change photo</button><button class="pf-txt" type="button" id="pfrmp">Remove photo</button></div>
+<input id="pfpf" type="file" accept="image/*" hidden>
+<div><label class="pf-f" for="pfnm">Name</label><input class="pf-in" id="pfnm" type="text" maxlength="30" autocomplete="name" aria-describedby="pfnmh pfnme"><p class="pf-mu" id="pfnmh">Shown to your friends. Saves when you leave the field.</p><p class="pf-er" id="pfnme" role="alert"></p></div>
+<div><label class="pf-f" for="pfusr">Username</label><input class="pf-in" id="pfusr" type="text" readonly aria-describedby="pfusrh"><p class="pf-mu" id="pfusrh">Usernames can't be changed.</p></div>
+<div><label class="pf-f" for="pflg">Language</label><select class="pf-in" id="pflg" aria-describedby="pflgh"></select><p class="pf-mu" id="pflgh">The language you read and write in. Saves right away.</p></div>
+</section>
+<section class="pf-v" id="pv-look" hidden>
+<p class="pf-mu">Changes here apply right away.</p>
+<div><span class="pf-f" id="pfacl">Accent color</span><div class="pf-sw" id="pfsw" role="radiogroup" aria-labelledby="pfacl"></div></div>
+<div><span class="pf-f" id="pfszl">Text size</span><div class="pf-seg" id="pfsz" role="radiogroup" aria-labelledby="pfszl"></div></div>
+<div class="pf-grp"><label class="pf-tg"><span>Show original under translations</span><input type="checkbox" id="both"></label></div>
+<div class="pf-pvw" id="pfpvw" aria-hidden="true"><div class="pf-bb">Good morning! Coffee later?<small id="pfpo" hidden>Bonjour ! Un café plus tard ?</small></div><div class="pf-bb out">Sounds great.</div></div>
+</section>
+<section class="pf-v" id="pv-notif" hidden>
+<div class="pf-grp"><label class="pf-tg"><span>Notifications on this device</span><input type="checkbox" id="nsw"></label></div>
+<p class="pf-mu" id="nt"></p><p class="pf-er" id="pfnterr" role="alert"></p>
+</section>
+<section class="pf-v" id="pv-lock" hidden>
+<button class="btn alt" type="button" id="lk">Set up app lock</button>
+<div class="pf-grp" id="fpl" hidden><label class="pf-tg"><span>Unlock with fingerprint</span><input type="checkbox" id="fpid"></label></div>
+<p class="pf-mu">The lock asks for your PIN when the app opens and after 30 seconds away. It is saved on this device only.</p>
+</section>
+<section class="pf-v" id="pv-privacy" hidden>
+<div class="pf-grp"><label class="pf-tg"><span>Show when I'm online</span><input type="checkbox" id="shon"></label><button class="pf-hb" type="button" data-go="blocked"><i data-i="ban"></i><b>Blocked people</b><i data-i="chev"></i></button></div>
+<p class="pf-mu">Friends can see when you are online.</p>
+</section>
+<section class="pf-v" id="pv-blocked" hidden>
+<div class="pf-grp" id="pfbl"></div><p class="pf-mu" id="pfbe">You haven't blocked anyone.</p>
+</section>
+<section class="pf-v" id="pv-invite" hidden>
+<p class="pf-mu">Friends who open your link can send you a chat request.</p>
+<button class="btn" type="button" id="inv">Copy invite link</button><button class="btn alt" type="button" id="qb">QR code</button>
+<input class="pf-in" id="pfil" readonly hidden aria-label="Invite link">
+</section>
+<section class="pf-v" id="pv-about" hidden>
+<div class="pf-grp"><p class="pf-mu" style="padding:16px">Lingo lets friends chat in their own languages.</p><p class="pf-mu" style="padding:0 16px 16px">Animated emoji: Google Noto Emoji Animation (CC BY 4.0).</p><p class="pf-mu" style="padding:0 16px 16px">Version 1.0</p></div>
+</section>
+</div></section>
 
 <section id="home"><header><h1>Lingo<span class="wd">.</span></h1><button aria-label="New group" class="ib" id="ng" title="New group" data-i="users" hidden></button><button aria-label="Turn on notifications" class="ib" id="bell" title="Turn on notifications" data-i="bell"></button><button aria-label="Profile" class="ib" id="mb" title="Profile" data-i="user" hidden></button></header>
 <div class="hero"><div class="ht">Friends and languages</div><div class="frs" id="frs"></div>
@@ -126,6 +148,6 @@
 <div class="pmpop" id="pmpop" hidden><div class="pmpop__in" id="pmin"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script type="module" src="js/loader.js?v=4"></script>
+<script type="module" src="js/loader.js?v=5"></script>
 </body>
 </html>

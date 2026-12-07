@@ -11,15 +11,15 @@
 .sp.is-asm .sp__ring--out{transform:scale(.75);opacity:0}
 .sp.is-asm .sp__ring--in{transform:scale(.5);opacity:0}
 .sp__core{position:absolute;width:12px;height:12px;border-radius:50%;background:#3898ff;opacity:.6;animation:spPing 1s cubic-bezier(0,0,.2,1) infinite}
-.sp.is-asm .sp__core{animation:none;opacity:0;transform:scale(0);transition:all .5s}
+.sp.is-asm .sp__core{animation:none;opacity:0;transform:scale(0);transition:transform .5s,opacity .5s}
 .sp__glyphs{position:relative;display:flex;align-items:center;justify-content:center;transition:opacity .2s}
 .sp.is-aur .sp__glyphs{opacity:0;pointer-events:none}
 .sp__g{position:absolute;display:flex;align-items:center;justify-content:center;will-change:transform}
-.sp__tile{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 4px 6px -1px rgba(12,74,110,.05);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:all .7s}
+.sp__tile{display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:16px;background:rgba(255,255,255,.9);border:1px solid #fff;box-shadow:0 4px 6px -1px rgba(12,74,110,.05);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);transition:background-color .7s,border-color .7s,box-shadow .7s}
 .sp.is-asm .sp__tile{width:auto;height:auto;background:transparent;border-color:transparent;box-shadow:none}
-.sp__ch{font-weight:800;letter-spacing:-.025em;color:#0d1117;font-size:24px;line-height:1.2;padding-bottom:.16em;transition:all .7s}
+.sp__ch{font-weight:800;letter-spacing:-.025em;color:#0d1117;font-size:24px;line-height:1.2;padding-bottom:.16em;transition:font-size .7s}
 .sp.is-asm .sp__ch{font-size:56px}
-.sp__sq{display:inline-block;width:14px;height:14px;border-radius:2px;background:#3898ff;transition:all .7s}
+.sp__sq{display:inline-block;width:14px;height:14px;border-radius:2px;background:#3898ff;transition:width .7s,height .7s,border-radius .7s,transform .7s}
 .sp.is-asm .sp__sq{width:11px;height:11px;border-radius:1px;transform:translateY(17px)}
 .sp__word{position:absolute;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .sp.is-aur .sp__word{opacity:1}

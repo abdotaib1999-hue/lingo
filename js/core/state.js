@@ -12,3 +12,4 @@ let FR=[],unI;
 let FC={},FLT="all";
 
 let unP,editRef=null;
+let CHATS = []; // latest list of chats (used by the Profile > Blocked people page)
