@@ -61,6 +61,7 @@ const FILES = [
   "features/login-card.js",
   "features/profile.js",
   "features/chat-list.js",
+  "features/tab-bubble.js",
   "features/conversation.js",
   "features/composer.js",
   "features/message-sheet.js",
@@ -76,10 +77,9 @@ const FILES = [
   "features/notifications.js",
   "features/profile-hub.js",
   "features/emoji.js",
-  "features/tab-bubble.js",
   "main.js"
 ];
-const VER = "6"; // change this number when you update files, so browsers fetch the new versions
+const VER = "7"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));
