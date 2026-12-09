@@ -1,0 +1,12 @@
+/* css/tabbar.css - floating tab bar guards and its sliding glass pill (loaded last, so it wins over older copies of these rules).
+   If you pasted .tbub / .tabs.has-bubble rules into a11y.css earlier, delete them there. */
+.tabs{box-sizing:border-box;overflow:hidden;max-width:calc(100% - 44px)}
+.tabs .tbub{position:absolute;left:0;top:0;z-index:0;box-sizing:border-box;pointer-events:none;border-radius:24px;will-change:transform,width;
+ background:linear-gradient(160deg,rgba(214,234,252,.95),rgba(184,213,246,.8));border:1px solid rgba(255,255,255,.95);
+ box-shadow:0 6px 16px rgba(45,96,139,.22),inset 0 1px 0 rgba(255,255,255,.9);-webkit-backdrop-filter:blur(10px) saturate(160%);backdrop-filter:blur(10px) saturate(160%)}
+.tabs.has-bubble button{position:relative;z-index:1;transition:color .25s}
+.tabs.has-bubble button.on{background:none;color:#16345c}
+@media(prefers-color-scheme:dark){
+ .tabs .tbub{background:linear-gradient(160deg,rgba(120,170,255,.28),rgba(90,140,235,.18));border-color:rgba(255,255,255,.2);box-shadow:0 6px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.18)}
+ .tabs.has-bubble button.on{color:#fff}
+}
