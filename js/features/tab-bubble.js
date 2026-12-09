@@ -6,6 +6,7 @@
   if (!nav) return;
   var bub = document.createElement("span"), ready = false;
   bub.className = "tbub"; bub.setAttribute("aria-hidden", "true");
+  bub.style.position = "absolute"; bub.style.left = "0"; bub.style.top = "0"; bub.style.zIndex = "0"; bub.style.pointerEvents = "none";
   nav.insertBefore(bub, nav.firstChild); nav.classList.add("has-bubble");
   var A = window.Motion && window.Motion.animate;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
