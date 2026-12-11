@@ -11,7 +11,7 @@ const post=bx=>{const a=[...bx.children];a.forEach((e,i)=>{const f=e.dataset.f;e
 async function open(c,o){
  cur={id:c.id,o,blocked:"",group:!!c.group,members:c.members||[],admin:c.admin,name:c.name};if(c.group)await Promise.all(c.members.map(user));replyTo=null;$("#rp").hidden=true;$("#ty").hidden=true;$("#tip").hidden=!!PR.tip;show("chat");applyChat(c.id);$("#cn").textContent=o.name;hdr();unP?.();unP=c.group?null:onSnapshot(doc(db,"users",o.id),s=>{if(s.exists()){U[o.id]={...U[o.id],id:o.id,...s.data()};hdr()}},()=>{});$("#cav").replaceChildren(av(o));$("#msgs").replaceChildren();restoreDraft(c.id);$("#emo").classList.remove("on");
  const cref=doc(db,"chats",c.id),seen=()=>updateDoc(cref,{["seen."+uid]:serverTimestamp(),["unread."+uid]:0}).catch(()=>{});
- getDocs(query(collection(db,"chats",c.id,"photos"),where("expireAt","<",Timestamp.now()))).then(s=>s.forEach(d=>d.data().from===uid&&deleteDoc(d.ref))).catch(()=>{});
+ getDocs(query(collection(db,"chats",c.id,"photos"),where("expireAt","<",Timestamp.now()),limit(400))).then(s=>{const b=writeBatch(db);let n=0;s.forEach(d=>{if(d.data().from===uid){b.delete(d.ref);n++}});if(n)return b.commit()}).catch(()=>{});
  let first=true,n=50,keep=0,shown=0,tm;unT?.();
  unT=onSnapshot(cref,s=>{const d=s.data({serverTimestamps:"estimate"});if(!d)return;
   cur.blocked=d.blocked||"";cur.mm=!!d.muted?.[uid];cur.muted=!!d.muted?.[o.id];cur.mutedMap=d.muted||{};cur.group=!!d.group;cur.members=d.members||[];cur.admin=d.admin;cur.name=d.name||cur.name;{const ot=cur.members.filter(x=>x!==uid);cur.seen=ot.length?Math.min(...ot.map(x=>d.seen?.[x]?.toMillis?.()||0)):0}if(d.group){$("#cn").textContent=d.name;$("#cl").textContent=cur.members.length+" "+_("members")}{const bx=$("#msgs");bx.querySelectorAll(".sn").forEach(e=>e.remove());post(bx)}$("#bar").hidden=!!cur.blocked;$("#bk").hidden=!cur.blocked;
@@ -61,7 +61,7 @@ async function translate(ref,m,x){
  catch(e){x.textContent=m.text;x.style.opacity=1;if(e==="quota"){paused=true;$("#pz").hidden=false}}finally{busy.delete(ref.id)}};
 
 async function photo(pid,img,b,cid){
- if(!(pid in P))try{P[pid]=(await getDoc(doc(db,"chats",cid,"photos",pid))).data()||null}catch{P[pid]=null}
+ if(!(pid in P))await photoDoc(cid,pid);
  const p=P[pid];if(p&&p.expireAt.toMillis()>Date.now())img.src=p.data;else{img.remove();b.prepend(h("i","",_("Photo expired")))}};
 
 async function send(img,extra){
@@ -72,7 +72,7 @@ async function send(img,extra){
    await setDoc(doc(db,"chats",cid,"photos",pid),{from:uid,data:img,expireAt:Timestamp.fromMillis(Date.now()+15*864e5)})}
   await addDoc(collection(db,"chats",cid,"messages"),{from:uid,text,lang:me.lang,img:pid,t:serverTimestamp(),...(replyTo?{re:replyTo}:{}),...(extra||{})});
   await updateDoc(doc(db,"chats",cid),{last:(grp?me.name+": ":"")+(extra?.loc?"📍 ":pid?"📷 ":"")+text,updated:serverTimestamp(),lastFrom:uid,...Object.fromEntries(others.map(id=>["unread."+id,increment(1)]))});replyTo=null;$("#rp").hidden=true;
-  const us=await Promise.all(others.filter(id=>!mm[id]).map(id=>getDoc(doc(db,"users",id)))),tk=us.flatMap(x=>x.data()?.tokens||[]).slice(0,10);
+  const pid2=others.filter(id=>!mm[id]);await loadUsers(pid2,true);const tk=pid2.flatMap(id=>U[id]?.tokens||[]).slice(0,10);
   if(tk.length)fetch(CFG.worker+"/push",{method:"POST",headers:await hd(),body:JSON.stringify({tokens:tk,name:grp?me.name+" · "+gname:me.name})}).catch(()=>{});
  }catch{$("#tx").value=text}};
 
@@ -107,3 +107,23 @@ $("#mx").onclick=()=>$("#mnu").hidden=true;
 $("#blk").onclick=async()=>{if(cur.blocked!==uid&&!await confirmAsk(_("Block")+" "+cur.o.name+"?",_("They won't be able to message you. You can unblock them later."),_("Block")+" "+cur.o.name))return;await updateDoc(doc(db,"chats",cur.id),{blocked:cur.blocked===uid?deleteField():uid}).catch(()=>{});$("#mnu").hidden=true};
 
 $("#rm").onclick=async()=>{if(!await confirmAsk(_("Remove this chat from your list?"),_("It comes back if they message you."),_("Remove chat")))return;await updateDoc(doc(db,"chats",cur.id),{["hidden."+uid]:serverTimestamp()}).catch(()=>{});$("#mnu").hidden=true;home()};
+
+// Photos asked for in the same moment are loaded together (one query per 30 photos) instead of one read each.
+const PQ = {}; let pTimer = 0;
+function photoDoc(cid, pid) {
+  return new Promise((res) => {
+    const q = PQ[cid] || (PQ[cid] = new Map()); (q.get(pid) || q.set(pid, []).get(pid)).push(res);
+    clearTimeout(pTimer); pTimer = setTimeout(flushPhotos, 10);
+  });
+}
+async function flushPhotos() {
+  const all = Object.entries(PQ).map(([cid, m]) => [cid, new Map(m)]); Object.keys(PQ).forEach((k) => delete PQ[k]);
+  for (const [cid, m] of all) {
+    const ids = [...m.keys()];
+    for (let i = 0; i < ids.length; i += 30) {
+      const part = ids.slice(i, i + 30), got = {};
+      try { const s = await getDocs(query(collection(db, "chats", cid, "photos"), where(documentId(), "in", part))); s.forEach((d) => { got[d.id] = d.data(); }); } catch {}
+      part.forEach((id) => { P[id] = got[id] || null; m.get(id).forEach((r) => r()); });
+    }
+  }
+}
