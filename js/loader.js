@@ -20,6 +20,7 @@ const SDK = {
     "doc",
     "getDoc",
     "getDocs",
+    "documentId",
     "setDoc",
     "updateDoc",
     "addDoc",
@@ -79,7 +80,7 @@ const FILES = [
   "features/emoji.js",
   "main.js"
 ];
-const VER = "7"; // change this number when you update files, so browsers fetch the new versions
+const VER = "8"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));
