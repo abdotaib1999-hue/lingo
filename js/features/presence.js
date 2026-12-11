@@ -14,7 +14,7 @@ const avw=(o,on)=>{const w=h("span","avw");w.append(av(o));if(on)w.append(h("spa
 function paintPresence(){document.querySelectorAll("#list .row[data-o],#frs .fr[data-o]").forEach(r=>{const id=r.dataset.o,w=r.querySelector(".avw");if(!id||!w)return;const d=w.querySelector(".pdot"),on=isOn(U[id]);if(on&&!d)w.append(h("span","pdot"));if(!on&&d)d.remove()})};
 
 async function refreshFriends(){const ids=[...new Set([...$("#list").querySelectorAll(".row[data-o]")].map(r=>r.dataset.o).filter(Boolean))].slice(0,30);
- await Promise.all(ids.map(async id=>{try{const s=await getDoc(doc(db,"users",id));if(s.exists())U[id]={...U[id],id,...s.data()}}catch{}}));paintPresence()};
+ await loadUsers(ids,true);paintPresence()};
 
 const beat=force=>{if(!uid||!me||me.showOnline===false)return;if(document.hidden&&!force)return;updateDoc(doc(db,"users",uid),{lastActive:serverTimestamp()}).catch(()=>{})};
 
