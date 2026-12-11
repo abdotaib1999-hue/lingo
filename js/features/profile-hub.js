@@ -101,6 +101,7 @@ $("#nsw").onchange = async () => {
 async function pfBlocked() {
   const box = $("#pfbl"), empty = $("#pfbe"); box.replaceChildren();
   const bl = CHATS.filter((c) => !c.group && c.blocked === uid); empty.hidden = bl.length > 0; box.hidden = !bl.length;
+  await loadUsers(bl.map((c) => c.members.find((x) => x !== uid)));
   for (const c of bl) {
     const u = await user(c.members.find((x) => x !== uid)), r = h("div", "pf-bli"), a = h("span", "pf-av"), b = h("button", "btn alt", _("Unblock"));
     pfFace(a, u); b.type = "button"; b.setAttribute("aria-label", _("Unblock") + " " + (u.name || ""));
