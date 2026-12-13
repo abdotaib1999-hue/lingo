@@ -81,7 +81,7 @@ const FILES = [
   "features/emoji.js",
   "main.js"
 ];
-const VER = "10"; // change this number when you update files, so browsers fetch the new versions
+const VER = "11"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));
