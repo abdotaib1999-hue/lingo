@@ -1,7 +1,8 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{db}/documents {
-    function ok() { return request.auth != null; }
+    // Signed in AND this sign-in (any method, including Google) was confirmed with the emailed code
+    function ok() { return request.auth != null && 'otp' in request.auth.token && request.auth.token.auth_time in request.auth.token.otp; }
     function chat(c) { return get(/databases/$(db)/documents/chats/$(c)).data; }
     function mem(c) { return ok() && request.auth.uid in chat(c).members; }
 
