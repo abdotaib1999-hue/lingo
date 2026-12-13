@@ -20,11 +20,11 @@ async function otpHuman() {
   return t;
 }
 
-// Is this sign-in confirmed? (Google sign-in already is. Off when CFG.otp is false.)
+// Is this sign-in confirmed with the emailed code? (Every sign-in method needs it. Off when CFG.otp is false.)
 async function otpOk(u) {
   if (!CFG.otp) return true;
   const t = await u.getIdTokenResult(), c = t.claims;
-  return t.signInProvider === "google.com" || (Array.isArray(c.otp) && c.otp.includes(c.auth_time));
+  return Array.isArray(c.otp) && c.otp.includes(c.auth_time);
 }
 const otpMask = (e) => { const p = String(e).split("@"); return p[0].slice(0, 2) + "•••@" + (p[1] || ""); };
 
