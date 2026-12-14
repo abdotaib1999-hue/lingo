@@ -1,7 +1,8 @@
 "use strict";
 /* js/features/auth.js - Google sign-in, friendly sign-in errors, password reset, sign-out. */
 
-const gp=new GoogleAuthProvider(),aerr=e=>{$("#ae").style.color="";$("#ae").textContent=authMsg(e)};
+const gp=new GoogleAuthProvider(); gp.setCustomParameters({prompt:"select_account"}); // always show the Google account chooser
+const aerr=e=>{$("#ae").style.color="";$("#ae").textContent=authMsg(e)};
 
 const authMsg=e=>{const c=(e&&e.code)||"";
  if(["auth/invalid-credential","auth/invalid-login-credentials","auth/wrong-password","auth/user-not-found","auth/invalid-email","auth/missing-password","auth/missing-email"].includes(c))return _("Email or password wrong.");
@@ -20,4 +21,3 @@ $("#su").onclick=()=>setAuthMode(amode==="login"?"signup":"login");
 
 $("#fp").onclick=()=>{const e=$("#em").value.trim(),m=$("#ae");m.style.color="";if(!e)return m.textContent="Type your email above first.";
  sendPasswordResetEmail(auth,e).then(()=>{m.style.color="var(--mu)";m.textContent="If an account exists for that email, a reset link is on its way. Check spam too."}).catch(er=>{$("#ae").style.color="";$("#ae").textContent=er.code==="auth/invalid-email"?_("Enter a valid email address."):authMsg(er)})};
-
