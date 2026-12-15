@@ -15,10 +15,10 @@ const authMsg=e=>{const c=(e&&e.code)||"";
 
 $("#g").onclick=()=>{
  const m=$("#ae"),wo=window.open;
- m.style.color="var(--mu)";m.textContent="Opening Google…";dlog("click: Login with Google");
- window.open=function(u){dlog("window.open called. asks for account list: "+(/select_account/.test(decodeURIComponent(String(u)))?"yes":"NO"));return wo.apply(this,arguments)};
- signInWithPopup(auth,gp).then(r=>{window.open=wo;m.textContent="";dlog("sign-in finished: "+r.user.email)})
-  .catch(e=>{window.open=wo;m.style.color="";m.textContent=(authMsg(e)||"Google window was closed.")+(e&&e.code?" ("+e.code+")":"");dlog("sign-in failed: "+(e&&e.code))});
+ m.style.color="var(--mu)";m.textContent="Opening Google…";window.dlog&&dlog("click: Login with Google");
+ window.open=function(u){window.dlog&&dlog("window.open called. asks for account list: "+(/select_account/.test(decodeURIComponent(String(u)))?"yes":"NO"));return wo.apply(this,arguments)};
+ signInWithPopup(auth,gp).then(r=>{window.open=wo;m.textContent="";window.dlog&&dlog("sign-in finished: "+r.user.email)})
+  .catch(e=>{window.open=wo;m.style.color="";m.textContent=(authMsg(e)||"Google window was closed.")+(e&&e.code?" ("+e.code+")":"");window.dlog&&dlog("sign-in failed: "+(e&&e.code))});
 };
 
 $("#si").onclick=()=>submitAuth();
