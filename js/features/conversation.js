@@ -8,7 +8,7 @@ $("#vw").onclick=()=>$("#vw").hidden=true;
 const post=bx=>{const a=[...bx.children];a.forEach((e,i)=>{const f=e.dataset.f;e.classList.toggle("cont",!!f&&a[i-1]?.dataset.f===f);e.classList.toggle("nxt",!!f&&a[i+1]?.dataset.f===f);
  if(f===uid&&e.dataset.t){const tm=e.querySelector(".tm");if(tm)tm.textContent=hm(+e.dataset.t)+(e.dataset.ed?" · "+_("edited"):"")+" "+(cur?.seen>=+e.dataset.t?"✓✓":"✓")}})};
 
-async function open(c,o){
+async function openChat(c,o){
  cur={id:c.id,o,blocked:"",group:!!c.group,members:c.members||[],admin:c.admin,name:c.name};if(c.group)await Promise.all(c.members.map(user));replyTo=null;$("#rp").hidden=true;$("#ty").hidden=true;$("#tip").hidden=!!PR.tip;show("chat");applyChat(c.id);$("#cn").textContent=o.name;hdr();unP?.();unP=c.group?null:onSnapshot(doc(db,"users",o.id),s=>{if(s.exists()){U[o.id]={...U[o.id],id:o.id,...s.data()};hdr()}},()=>{});$("#cav").replaceChildren(av(o));$("#msgs").replaceChildren();restoreDraft(c.id);$("#emo").classList.remove("on");
  const cref=doc(db,"chats",c.id),seen=()=>updateDoc(cref,{["seen."+uid]:serverTimestamp(),["unread."+uid]:0}).catch(()=>{});
  getDocs(query(collection(db,"chats",c.id,"photos"),where("expireAt","<",Timestamp.now()),limit(400))).then(s=>{const b=writeBatch(db);let n=0;s.forEach(d=>{if(d.data().from===uid){b.delete(d.ref);n++}});if(n)return b.commit()}).catch(()=>{});
