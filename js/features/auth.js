@@ -14,8 +14,13 @@ const authMsg=e=>{const c=(e&&e.code)||"";
  return _("Something went wrong. Try again.")};
 
 $("#g").onclick=()=>{
- const m=$("#ae");m.style.color="var(--mu)";m.textContent="Opening Google…";
- signInWithPopup(auth,gp).then(()=>{m.textContent=""}).catch(e=>{m.style.color="";m.textContent=(authMsg(e)||"Google window was closed.")+(e&&e.code?" ("+e.code+")":"")});
+ const m=$("#ae"),dbg=/[?&]debug\b/.test(location.search),t0=Date.now(),wo=window.open;
+ m.style.color="var(--mu)";m.textContent="Opening Google…";
+ if(dbg)window.open=function(u){ // ?debug: say whether a window was opened and whether the account list is requested
+  m.textContent="Opening Google… window opened: yes, asks for account list: "+(/select_account/.test(decodeURIComponent(String(u)))?"yes":"NO");
+  return wo.apply(this,arguments)};
+ signInWithPopup(auth,gp).then(r=>{window.open=wo;m.textContent=dbg?"Signed in as "+r.user.email+" after "+((Date.now()-t0)/1000).toFixed(1)+"s":""})
+  .catch(e=>{window.open=wo;m.style.color="";m.textContent=(authMsg(e)||"Google window was closed.")+(e&&e.code?" ("+e.code+")":"")});
 };
 
 $("#si").onclick=()=>submitAuth();
