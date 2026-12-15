@@ -17,7 +17,7 @@ function row(c,o){
  t.append(h("b","",o.name),h("small","",pend?(incoming?_("Wants to chat with you"):_("Request sent")):c.last||_("Say hi 👋")));
  const r=h("div","rc");r.append(h("small","",lt(c.updated)));if(incoming)r.append(h("span","pill",_("Accept")));const un=c.unread?.[uid]||0;if(un)r.append(h("span","badge",un>99?"99+":String(un)));b.dataset.u=un?"1":"0";b.dataset.g=c.group?"1":"0";b.dataset.m=c.muted?.[uid]?"1":"0";b.dataset.id=c.id;b.dataset.o=c.group?"":(c.members.find(x=>x!==uid)||"");
  if(c.lastFrom===uid&&c.status!=="pending"){const k=h("span","tk"),oth=c.members.find(x=>x!==uid);k.innerHTML=svgi("check2");if(!c.group&&(c.seen?.[oth]?.seconds||0)>=(c.updated?.seconds||0))k.style.color="var(--ac)";r.append(k)}b.dataset.n=(o.name||"").toLowerCase();b.append(avw(o,!c.group&&isOn(o)),t,r);
- b.onclick=async()=>{if(pend){if(!incoming)return;await updateDoc(doc(db,"chats",c.id),{status:"active"})}open(c,o)};
+ b.onclick=async()=>{if(pend){if(!incoming)return;await updateDoc(doc(db,"chats",c.id),{status:"active"})}openChat(c,o)};
  return b};
 
 async function request(un,e){e=e||{};e.textContent="";un=un.trim().replace(/^@/,"").toLowerCase();if(!un)return false;
@@ -66,7 +66,7 @@ function layout(){const L2=$("#list"),rs=[...L2.querySelectorAll(".row")],pins=P
  $("#c1").textContent=rs.filter(r=>r.dataset.u==="1").length||"";$("#c2").textContent=rs.filter(r=>r.dataset.g==="1").length||"";applyFilter()};
 
 function drawFriends(){const box=$("#frs"),ad=h("button","fr add"),ai=h("div","av");ai.innerHTML=svgi("plus");ad.append(ai,h("span","",_("Add")));ad.onclick=openAdd;
- box.replaceChildren(ad,...FR.slice(0,8).map(f=>{const b=h("button","fr"),l=(f.lang||"").split("-")[0];b.dataset.o=f.id;b.append(avw(f,isOn(f)),h("span","fn",(f.name||"").split(" ")[0]),h("small","fl",l));b.onclick=()=>open(FC[f.id],f);return b}))};
+ box.replaceChildren(ad,...FR.slice(0,8).map(f=>{const b=h("button","fr"),l=(f.lang||"").split("-")[0];b.dataset.o=f.id;b.append(avw(f,isOn(f)),h("span","fn",(f.name||"").split(" ")[0]),h("small","fl",l));b.onclick=()=>openChat(FC[f.id],f);return b}))};
 
 $("#pin").onchange=()=>{const a=new Set(PR.pins||[]);$("#pin").checked?a.add(cur.id):a.delete(cur.id);PR.pins=[...a];savePR();layout()};
 
