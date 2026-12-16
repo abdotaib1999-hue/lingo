@@ -31,6 +31,7 @@ js/
   i18n/                    languages, strings, i18n engine
   features/                one file per feature (auth, chat list, conversation, groups ...)
   main.js                  Starts the app, loaded last
+legal/                     Privacy Policy, Terms, Cookie Policy (+ operator.js to fill in)
   (features/profile-hub.js is the Profile tab; features/dialogs.js has the confirm dialogs)
 worker/worker.js           Cloudflare Worker (paste into Cloudflare)
 firebase/firestore.rules   Database rules (paste into Firebase)
@@ -48,6 +49,11 @@ PROJECT_CONTEXT.md         Architecture notes for developers
 ## Custom address (lingo.dpdns.org)
 
 The file `CNAME` holds the address. In GitHub: Settings > Pages > Custom domain. At your DNS add four A records for `@`: 185.199.108.153, 185.199.109.153, 185.199.110.153, 185.199.111.153 (grey cloud if on Cloudflare). Firebase > Authentication > Authorized domains: add the domain. Worker secret `SITE_URL`: `https://lingo.dpdns.org/` (two addresses separated by a comma work while moving).
+
+## Legal pages
+
+`legal/privacy.html`, `legal/terms.html` and `legal/cookies.html` are linked from the login card, the Profile > About page and the "Before you start" screen that every user accepts once.
+**Before publishing, open `legal/operator.js` and fill in your name, contact email and country** (anything left in [brackets] shows yellow on the pages). When you change the documents in an important way, update the date on the pages and raise `LEGAL_VERSION` in `js/features/legal.js` so everyone has to accept again.
 
 ## Updating the site
 

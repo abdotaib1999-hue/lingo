@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cookie Policy - Lingo</title><link rel="stylesheet" href="legal.css"></head>
+<body><main class="doc">
+<div class="top"><a href="../">&larr; Back to Lingo</a><nav><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="cookies.html" aria-current="page">Cookies</a></nav></div>
+<h1>Cookie Policy</h1>
+<p class="meta">Last updated: December 16, 2026</p>
+
+<p>This page explains what Lingo stores on your phone or computer. Lingo is a web app, so it uses your browser's storage ("cookies and similar technologies", such as local storage and IndexedDB) instead of classic advertising cookies.</p>
+
+<div class="note"><strong>In short:</strong> Lingo uses only storage that the app needs to work or that remembers settings you chose. It uses <strong>no advertising, analytics or tracking</strong> storage. That is why there is no cookie banner asking you to choose. Regulators such as the UK's Information Commissioner's Office treat storage that is essential for a service you asked for (such as staying signed in) as not needing separate consent.</div>
+
+<h2>What is stored</h2>
+<table>
+<tr><th>Name</th><th>Where</th><th>Purpose</th><th>How long</th></tr>
+<tr><td>Firebase sign-in session (<code>firebaseLocalStorageDb</code>)</td><td>IndexedDB</td><td>Keeps you signed in. Essential.</td><td>Until you sign out</td></tr>
+<tr><td>Firebase notifications (<code>firebase-messaging-database</code>, <code>firebase-installations-database</code>) and the service worker <code>firebase-messaging-sw.js</code></td><td>IndexedDB and service worker</td><td>Lets you receive notifications. Used only if you turn notifications on.</td><td>Until you turn notifications off or clear site data</td></tr>
+<tr><td><code>lingo</code></td><td>Local storage</td><td>Your appearance settings (accent color, text size, show original text) and small switches such as whether you turned notifications off on this device.</td><td>Until you clear site data</td></tr>
+<tr><td><code>lingoc</code></td><td>Local storage</td><td>Chat colors and wallpapers you chose for each chat.</td><td>Until you clear site data</td></tr>
+<tr><td><code>lingod</code></td><td>Local storage</td><td>Messages you started typing but did not send (drafts).</td><td>Until sent, deleted or site data cleared</td></tr>
+<tr><td><code>lhash</code>, <code>lsalt</code>, <code>lcred</code>, <code>lf</code>, <code>lt</code></td><td>Local storage</td><td>App lock: a scrambled PIN, optional fingerprint credential, and counters that slow down wrong PIN tries. Never sent to us.</td><td>Until you turn the lock off or clear site data</td></tr>
+<tr><td><code>ui2_</code> followed by a language code</td><td>Local storage</td><td>A saved copy of the app's interface translated into your language, so it opens faster.</td><td>Until you clear site data</td></tr>
+</table>
+
+<h2>Other companies</h2>
+<p>We do not place advertising or analytics cookies. When your device loads code libraries and emoji images from jsDelivr and Google's servers, those companies receive your IP address and device details, as with any website. See the <a href="privacy.html">Privacy Policy</a> for the full list of services.</p>
+
+<h2>How to control it</h2>
+<ul>
+<li><strong>Sign out</strong> in Profile to end your session on that device.</li>
+<li><strong>Turn notifications off</strong> in Profile &gt; Notifications, or in your browser's site settings.</li>
+<li><strong>Clear data</strong> for this site in your browser settings. This removes everything in the table, and you will need to sign in again.</li>
+</ul>
+<p>Blocking all storage in your browser will stop Lingo from working, because it needs storage to keep you signed in.</p>
+
+<h2>Changes and contact</h2>
+<p>If we ever add storage for other purposes, we will update this page and ask for your consent first. Questions: <span data-op="email"></span>.</p>
+
+<footer>Lingo is run by <span data-op="name"></span> (<span data-op="country"></span>). Contact: <span data-op="email"></span></footer>
+</main>
+<script src="operator.js"></script><script src="legal.js"></script></body></html>

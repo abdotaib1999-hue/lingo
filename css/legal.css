@@ -1,0 +1,10 @@
+/* css/legal.css - links to the legal pages and the "Before you start" consent screen */
+.alegal{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:4px 0 0;font-size:12px}
+.alegal a{color:var(--mu);text-decoration:underline;padding:12px 8px}
+.lglinks{display:flex;flex-direction:column;gap:4px;margin:2px 0}
+.lglinks a{color:#2563B8;font-weight:600;font-size:14px;padding:8px 0}
+.lgchk{display:flex;gap:12px;align-items:flex-start;font-size:14px;line-height:1.45;cursor:pointer}
+.lgchk input{flex:none;margin-top:2px}
+#cacc:disabled{opacity:.5;cursor:not-allowed}
+a.pf-hb{text-decoration:none}
+@media(prefers-color-scheme:dark){.lglinks a{color:var(--ac)}}

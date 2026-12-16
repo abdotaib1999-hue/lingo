@@ -3,17 +3,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#D2E8FC" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#161b25" media="(prefers-color-scheme: dark)"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="assets/icons/icon-180.png">
 <title>Lingo</title>
-<link rel="stylesheet" href="css/splash.css?v=20">
-<link rel="stylesheet" href="css/base.css?v=20">
-<link rel="stylesheet" href="css/theme-glass.css?v=20">
-<link rel="stylesheet" href="css/theme-chatloop.css?v=20">
-<link rel="stylesheet" href="css/features.css?v=20">
-<link rel="stylesheet" href="css/pinui.css?v=20">
-<link rel="stylesheet" href="css/login.css?v=20">
-<link rel="stylesheet" href="css/profile.css?v=20">
-<link rel="stylesheet" href="css/a11y.css?v=20">
-<link rel="stylesheet" href="css/tabbar.css?v=20">
-<link rel="stylesheet" href="css/shell.css?v=20">
+<link rel="stylesheet" href="css/splash.css?v=30">
+<link rel="stylesheet" href="css/base.css?v=30">
+<link rel="stylesheet" href="css/theme-glass.css?v=30">
+<link rel="stylesheet" href="css/theme-chatloop.css?v=30">
+<link rel="stylesheet" href="css/features.css?v=30">
+<link rel="stylesheet" href="css/pinui.css?v=30">
+<link rel="stylesheet" href="css/login.css?v=30">
+<link rel="stylesheet" href="css/profile.css?v=30">
+<link rel="stylesheet" href="css/legal.css?v=30">
+<link rel="stylesheet" href="css/a11y.css?v=30">
+<link rel="stylesheet" href="css/tabbar.css?v=30">
+<link rel="stylesheet" href="css/shell.css?v=30">
 </head>
 <body>
 <div class="sp" id="splash" aria-hidden="true">
@@ -23,8 +24,8 @@
 <div class="sp__word"><div class="sp__wm"><span class="sp__base"><span>Lingo</span><i></i></span><span class="sp__aur"><span>Lingo</span></span><span class="sp__dot"></span></div></div></div>
 <div class="sp__cap"><span class="sp__bounce"></span><span>Preparing your workspace</span></div>
 </div>
-<script src="js/splash.js?v=20"></script>
-<script src="js/shell.js?v=20"></script>
+<script src="js/splash.js?v=30"></script>
+<script src="js/shell.js?v=30"></script>
 <div class="app">
 
 <section id="auth"><div class="alog">
@@ -34,7 +35,16 @@
 <div class="afield"><label for="em">Email</label><input id="em" type="email" placeholder="m@example.com" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
 <div class="afield"><div class="arow"><label for="pw">Password</label><button class="alnk" id="fp" type="button">Forgot your password?</button></div><input id="pw" type="password" autocomplete="current-password"><p class="ahint" id="phint" hidden>At least 6 characters.</p></div>
 <p class="err" id="ae" role="alert"></p>
-</div><div class="afoot"><button class="shiny" id="si" type="button"><span class="shiny__t" id="sit">Login</span><span class="shiny__b"></span></button><button class="agoogle" id="g" type="button">Login with Google</button></div></div>
+</div><div class="afoot"><button class="shiny" id="si" type="button"><span class="shiny__t" id="sit">Login</span><span class="shiny__b"></span></button><button class="agoogle" id="g" type="button">Login with Google</button><p class="alegal"><a href="legal/terms.html" target="_blank" rel="noopener">Terms</a><a href="legal/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="legal/cookies.html" target="_blank" rel="noopener">Cookies</a></p></div></div>
+</div></section>
+
+<section id="consent"><div class="alog">
+<div class="awm">Lingo<span class="wd">.</span></div><div class="atag">Chat in your own language.</div>
+<div class="acard"><div class="abody">
+<div class="ahead"><div><h2 class="at">Before you start</h2><p class="ad">Please read these and accept to continue.</p></div></div>
+<div class="lglinks"><a href="legal/terms.html" target="_blank" rel="noopener">Terms and Conditions</a><a href="legal/privacy.html" target="_blank" rel="noopener">Privacy Policy</a><a href="legal/cookies.html" target="_blank" rel="noopener">Cookie Policy</a></div>
+<label class="lgchk"><input type="checkbox" id="cok"><span>I have read and I agree to the Terms and the Privacy Policy. I understand that my messages are sent to DeepL to be translated, and that my data is stored by Google and Cloudflare, possibly outside my country.</span></label>
+</div><div class="afoot"><button class="shiny" id="cacc" type="button" disabled><span class="shiny__t">Accept and continue</span><span class="shiny__b"></span></button><button class="alnk" id="cdec" type="button">Decline and sign out</button></div></div>
 </div></section>
 
 <section id="setup"><header><h2 id="st" style="flex:1"></h2></header>
@@ -109,7 +119,8 @@
 <input class="pf-in" id="pfil" readonly hidden aria-label="Invite link">
 </section>
 <section class="pf-v" id="pv-about" hidden>
-<div class="pf-grp"><p class="pf-mu" style="padding:16px">Lingo lets friends chat in their own languages.</p><p class="pf-mu" style="padding:0 16px 16px">Animated emoji: Google Noto Emoji Animation (CC BY 4.0).</p><p class="pf-mu" style="padding:0 16px 16px">Version 1.0</p></div>
+<div class="pf-grp"><p class="pf-mu" style="padding:16px">Lingo lets friends chat in their own languages.</p><p class="pf-mu" style="padding:0 16px 16px">Animated emoji: Google Noto Emoji Animation (CC BY 4.0).</p><p class="pf-mu" style="padding:0 16px 16px">Translations by DeepL (deepl.com).</p><p class="pf-mu" style="padding:0 16px 16px">Version 1.0</p></div>
+<div class="pf-grp"><a class="pf-hb" href="legal/privacy.html" target="_blank" rel="noopener"><i data-i="lock"></i><b>Privacy Policy</b><i data-i="chev"></i></a><a class="pf-hb" href="legal/terms.html" target="_blank" rel="noopener"><i data-i="info"></i><b>Terms and Conditions</b><i data-i="chev"></i></a><a class="pf-hb" href="legal/cookies.html" target="_blank" rel="noopener"><i data-i="eye"></i><b>Cookie Policy</b><i data-i="chev"></i></a></div>
 </section>
 </div></section>
 
@@ -151,6 +162,6 @@
 <div class="pmpop" id="pmpop" hidden><div class="pmpop__in" id="pmin"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script type="module" src="js/loader.js?v=20"></script>
+<script type="module" src="js/loader.js?v=30"></script>
 </body>
 </html>

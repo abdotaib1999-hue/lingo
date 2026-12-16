@@ -16,6 +16,7 @@ Keep this file current when the architecture changes.
 - **Delete account** removes `users/{uid}`, `usernames/{name}` and the Firebase sign-in (needs a sign-in within the last ~5 minutes; the rules allow owners to delete their own two documents). Chats and messages stay for the other person.
 - **Tab bar pill:** `js/features/tab-bubble.js` slides the active pill between tabs with a spring (watches the `on` class, so no other file needs to know about it).
 - **App shell:** `css/shell.css` and `js/shell.js` (linked from `index.html`) stop page dragging, pinch/double-tap zoom and text selection outside input fields. Scrollable areas still scroll. New scrollable areas need `overflow:auto` (the script checks it).
+- **Legal and consent:** the pages are in `legal/` (fill `legal/operator.js`). After sign-in `js/features/legal.js` shows "Before you start" until `users/{uid}.consent.v` equals `LEGAL_VERSION`; new users accept before the profile setup and the consent is saved when the profile is created. The policy text must match what the app really does (what is stored, who receives it): update it when you add features or services.
 - **Dialogs:** never use `alert`, `confirm` or `prompt`; use `askDialog`, `confirmAsk` or `askText` from `js/features/dialogs.js`.
 
 ## Load order (js/loader.js)
@@ -46,6 +47,6 @@ The reader's own device asks the Worker (`/translate`) to translate a message in
 
 - Interface text goes through `_("English text")`; add new strings to `js/i18n/strings.js` (rows with only the English text are translated on demand).
 - Element ids are global. Keep them unique (several files look elements up with `$("#id")`).
-- `function open()` (open a chat) replaces `window.open`. Do not call `window.open` in this app.
+- The function that opens a chat is `openChat()`. Never name a global function `open`, `close`, `print` or anything else the browser already has: it replaces the browser's own and breaks things (Firebase's Google sign-in window did).
 - Free-plan limits: Firestore 50K reads and 20K writes a day, 1 GiB storage. Photos are small data URLs inside Firestore.
 - Animations use the Motion library from a CDN (`index.html`); the app works without it, just without animation.

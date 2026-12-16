@@ -21,8 +21,8 @@ $("#sv").onclick = async () => {
   try {
     const b = writeBatch(db);
     b.set(doc(db, "usernames", un), { uid });
-    b.set(doc(db, "users", uid), { name, username: un, lang, photo: photoData, tokens: [] });
+    b.set(doc(db, "users", uid), { name, username: un, lang, photo: photoData, tokens: [], consent: pendingConsent || { v: LEGAL_VERSION, t: Date.now() } });
     await b.commit();
-    me = { tokens: [], name, lang, photo: photoData, username: un }; delete U[uid]; home();
+    me = { tokens: [], name, lang, photo: photoData, username: un, consent: pendingConsent || { v: LEGAL_VERSION, t: Date.now() } }; delete U[uid]; home();
   } catch { e.textContent = _("That username is taken."); }
 };
