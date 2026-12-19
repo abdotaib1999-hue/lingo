@@ -47,7 +47,7 @@ async function otpSend() {
     else if (r.status === 403 && j.error === "human check") { $("#otpx").textContent = _("Human check failed. Refresh the page and try again."); otpCool(10); }
     else if (r.status === 429 && j.error === "limit") { $("#otpx").textContent = _("Too many codes right now. Try again later."); otpCool(60); }
     else if (r.status === 429) { $("#otpx").textContent = _("Too many codes. Try again in an hour."); otpCool(60); }
-    else { $("#otpx").textContent = _("Could not send the code. Try again.") + " (" + r.status + " " + (j.error || "no reply") + ")"; otpCool(10); }
+    else { $("#otpx").textContent = _("Could not send the code. Try again.") + " (" + r.status + " " + (j.error || "no reply") + (j.detail ? ": " + j.detail : "") + ")"; otpCool(10); }
   } catch (e) { $("#otpx").textContent = _("No connection. Check your internet.") + " (network or CORS: " + (e && e.message || e) + ")"; otpCool(5); }
 }
 async function otpCheck() {
