@@ -15,7 +15,7 @@
 <tr><th>Name</th><th>Where</th><th>Purpose</th><th>How long</th></tr>
 <tr><td>Firebase sign-in session (<code>firebaseLocalStorageDb</code>)</td><td>IndexedDB</td><td>Keeps you signed in. Essential.</td><td>Until you sign out</td></tr>
 <tr><td>Firebase notifications (<code>firebase-messaging-database</code>, <code>firebase-installations-database</code>) and the service worker <code>firebase-messaging-sw.js</code></td><td>IndexedDB and service worker</td><td>Lets you receive notifications. Used only if you turn notifications on.</td><td>Until you turn notifications off or clear site data</td></tr>
-<tr><td><code>lingo</code></td><td>Local storage</td><td>Your appearance settings (accent color, text size, show original text) and small switches such as whether you turned notifications off on this device.</td><td>Until you clear site data</td></tr>
+<tr><td><code>lingo</code></td><td>Local storage</td><td>Your appearance settings (accent color, text size, show original text, sounds on or off) and small switches such as whether you turned notifications off on this device.</td><td>Until you clear site data</td></tr>
 <tr><td><code>lingoc</code></td><td>Local storage</td><td>Chat colors and wallpapers you chose for each chat.</td><td>Until you clear site data</td></tr>
 <tr><td><code>lingod</code></td><td>Local storage</td><td>Messages you started typing but did not send (drafts).</td><td>Until sent, deleted or site data cleared</td></tr>
 <tr><td><code>lhash</code>, <code>lsalt</code>, <code>lcred</code>, <code>lf</code>, <code>lt</code></td><td>Local storage</td><td>App lock: a scrambled PIN, optional fingerprint credential, and counters that slow down wrong PIN tries. Never sent to us.</td><td>Until you turn the lock off or clear site data</td></tr>

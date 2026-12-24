@@ -6,10 +6,11 @@ async function enterApp(u){
  uid=u.uid;const s=await getDoc(doc(db,"users",uid));
  if(s.exists()){me=s.data();needConsent(me)?showConsent(()=>home(),false):home()}
  else{const setup=()=>openSetup(false,{name:u.displayName||""});pendingConsent?setup():showConsent(setup,true)}
+ loginSound();
 }
 onAuthStateChanged(auth,async u=>{
  try{
- if(!u){uid=null;pendingConsent=null;unC?.();unM?.();$("#pw").value="";show("auth");return}
+ if(!u){uid=null;pendingConsent=null;resetSounds();unC?.();unM?.();$("#pw").value="";show("auth");return}
  uid=u.uid;
  if(!await otpOk(u)){await otpStart(u);return} // email code (only when CFG.otp is true)
  await enterApp(u);

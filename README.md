@@ -11,7 +11,7 @@ index.html                 Page markup only (screens, sheets, popups) and the op
 manifest.webmanifest       Home-screen install info
 firebase-messaging-sw.js   Push notifications (must stay at the site root)
 .nojekyll                  Tells GitHub Pages to serve files as they are
-assets/icons/              App icons
+assets/icons/              App icons (web files here; assets/icons/source/ has the Android, iOS dark and iOS glass versions for native apps)
 css/                       Styles, loaded in this order (later files override earlier ones)
   base.css                 Tokens, reset, core components
   theme-glass.css          Frosted-glass layer

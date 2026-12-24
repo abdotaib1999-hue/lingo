@@ -4,7 +4,7 @@
 function home(){
  setUI(me.lang);fetchUI(me.lang);lockCheck();watchInv();beat();if(!PR.intro&&$("#intro").hidden)showIntro();show("home");if(!$("#list").children.length)$("#list").replaceChildren(...skeleton());cur=null;unM?.();unC?.();unT?.();unP?.();
  $("#bell").hidden=typeof Notification!=="undefined"&&Notification.permission==="granted"&&!PR.pushOff;
- unC=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),async s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));
+ unC=onSnapshot(query(collection(db,"chats"),where("members","array-contains",uid)),async s=>{CHATS=s.docs.map(d=>({id:d.id,...d.data()}));chatSound(CHATS);
   const cs=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.updated?.seconds||9e9)-(a.updated?.seconds||9e9)).filter(c=>{const hs=c.hidden?.[uid]?.seconds;return!(hs&&(c.updated?.seconds||0)<=hs)});
   FR=[];FC={};const rows=await Promise.all(cs.map(async c=>{const o=c.group?{id:c.id,name:c.name,group:true}:await user(c.members.find(x=>x!==uid));if(!c.group&&c.status==="active"){FR.push(o);FC[o.id]=c}return row(c,o)}));
   $("#list").replaceChildren(...rows);layout();drawFriends();refreshFriends();PM?.refresh();

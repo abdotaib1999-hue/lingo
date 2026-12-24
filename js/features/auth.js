@@ -2,7 +2,7 @@
 /* js/features/auth.js - Google sign-in, friendly sign-in errors, password reset, sign-out. */
 
 const gp=new GoogleAuthProvider(); gp.setCustomParameters({prompt:"select_account"}); // always show the Google account chooser
-const aerr=e=>{$("#ae").style.color="";$("#ae").textContent=authMsg(e)};
+const aerr=e=>{loginAt=0;$("#ae").style.color="";$("#ae").textContent=authMsg(e)};
 
 const authMsg=e=>{const c=(e&&e.code)||"";
  if(["auth/invalid-credential","auth/invalid-login-credentials","auth/wrong-password","auth/user-not-found","auth/invalid-email","auth/missing-password","auth/missing-email"].includes(c))return _("Email or password wrong.");
@@ -15,7 +15,7 @@ const authMsg=e=>{const c=(e&&e.code)||"";
 
 $("#g").onclick=()=>{
  const m=$("#ae"),wo=window.open;
- m.style.color="var(--mu)";m.textContent="Opening Google…";window.dlog&&dlog("click: Login with Google");
+ m.style.color="var(--mu)";m.textContent="Opening Google…";loginAt=Date.now();window.dlog&&dlog("click: Login with Google");
  window.open=function(u){window.dlog&&dlog("window.open called. asks for account list: "+(/select_account/.test(decodeURIComponent(String(u)))?"yes":"NO"));return wo.apply(this,arguments)};
  signInWithPopup(auth,gp).then(r=>{window.open=wo;m.textContent="";window.dlog&&dlog("sign-in finished: "+r.user.email)})
   .catch(e=>{window.open=wo;m.style.color="";m.textContent=(authMsg(e)||"Google window was closed.")+(e&&e.code?" ("+e.code+")":"");window.dlog&&dlog("sign-in failed: "+(e&&e.code))});

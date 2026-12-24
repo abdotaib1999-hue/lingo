@@ -58,6 +58,7 @@ const FILES = [
   "core/state.js",
   "core/users.js",
   "features/appearance.js",
+  "features/sounds.js",
   "features/auth.js",
   "features/login-card.js",
   "features/otp.js",
@@ -82,7 +83,7 @@ const FILES = [
   "features/emoji.js",
   "main.js"
 ];
-const VER = "41"; // change this number when you update files, so browsers fetch the new versions
+const VER = "50"; // change this number when you update files, so browsers fetch the new versions
 
 try {
   const mods = await Promise.all(Object.keys(SDK).map((f) => import(V + f)));

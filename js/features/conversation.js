@@ -70,7 +70,7 @@ async function send(img,extra){
  const cid=cur.id,grp=cur.group,mm=cur.mutedMap||{},others=grp?cur.members.filter(x=>x!==uid):[cur.o.id],gname=cur.name;let pid=null;
  try{if(img){pid=doc(collection(db,"chats",cid,"photos")).id;
    await setDoc(doc(db,"chats",cid,"photos",pid),{from:uid,data:img,expireAt:Timestamp.fromMillis(Date.now()+15*864e5)})}
-  await addDoc(collection(db,"chats",cid,"messages"),{from:uid,text,lang:me.lang,img:pid,t:serverTimestamp(),...(replyTo?{re:replyTo}:{}),...(extra||{})});
+  await addDoc(collection(db,"chats",cid,"messages"),{from:uid,text,lang:me.lang,img:pid,t:serverTimestamp(),...(replyTo?{re:replyTo}:{}),...(extra||{})});sound("sent");
   await updateDoc(doc(db,"chats",cid),{last:(grp?me.name+": ":"")+(extra?.loc?"📍 ":pid?"📷 ":"")+text,updated:serverTimestamp(),lastFrom:uid,...Object.fromEntries(others.map(id=>["unread."+id,increment(1)]))});replyTo=null;$("#rp").hidden=true;
   const pid2=others.filter(id=>!mm[id]);await loadUsers(pid2,true);const tk=pid2.flatMap(id=>U[id]?.tokens||[]).slice(0,10);
   if(tk.length)fetch(CFG.worker+"/push",{method:"POST",headers:await hd(),body:JSON.stringify({tokens:tk,name:grp?me.name+" · "+gname:me.name})}).catch(()=>{});

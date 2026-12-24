@@ -82,7 +82,7 @@ function pfLook() {
   PF_ACC.forEach(([c, n]) => { const b = h("button"), i = h("i"); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String((PR.ac || "") === c)); b.setAttribute("aria-label", _(n));
     i.style.background = c || "#2F78DB"; i.innerHTML = svgi("check"); b.append(i); b.onclick = () => { PR.ac = c; savePR(); pfLook(); }; sw.append(b); });
   PF_SZ.forEach(([v, n]) => { const b = h("button", null, _(n)); b.type = "button"; b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String((PR.ts || 16) === v)); b.onclick = () => { PR.ts = v; savePR(); pfLook(); }; sz.append(b); });
-  $("#both").checked = !!PR.both; $("#pfpo").hidden = !PR.both; $("#pfpvw").style.setProperty("--fs", (PR.ts || 16) + "px");
+  $("#both").checked = !!PR.both; $("#snd").checked = PR.snd !== false; $("#pfpo").hidden = !PR.both; $("#pfpvw").style.setProperty("--fs", (PR.ts || 16) + "px");
 }
 $("#both").onchange = () => { PR.both = $("#both").checked; savePR(); $("#pfpo").hidden = !PR.both; };
 

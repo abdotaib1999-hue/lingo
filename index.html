@@ -6,18 +6,18 @@
 <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <title>Lingo</title>
-<link rel="stylesheet" href="css/splash.css?v=40">
-<link rel="stylesheet" href="css/base.css?v=40">
-<link rel="stylesheet" href="css/theme-glass.css?v=40">
-<link rel="stylesheet" href="css/theme-chatloop.css?v=40">
-<link rel="stylesheet" href="css/features.css?v=40">
-<link rel="stylesheet" href="css/pinui.css?v=40">
-<link rel="stylesheet" href="css/login.css?v=40">
-<link rel="stylesheet" href="css/profile.css?v=40">
-<link rel="stylesheet" href="css/legal.css?v=40">
-<link rel="stylesheet" href="css/a11y.css?v=40">
-<link rel="stylesheet" href="css/tabbar.css?v=40">
-<link rel="stylesheet" href="css/shell.css?v=40">
+<link rel="stylesheet" href="css/splash.css?v=50">
+<link rel="stylesheet" href="css/base.css?v=50">
+<link rel="stylesheet" href="css/theme-glass.css?v=50">
+<link rel="stylesheet" href="css/theme-chatloop.css?v=50">
+<link rel="stylesheet" href="css/features.css?v=50">
+<link rel="stylesheet" href="css/pinui.css?v=50">
+<link rel="stylesheet" href="css/login.css?v=50">
+<link rel="stylesheet" href="css/profile.css?v=50">
+<link rel="stylesheet" href="css/legal.css?v=50">
+<link rel="stylesheet" href="css/a11y.css?v=50">
+<link rel="stylesheet" href="css/tabbar.css?v=50">
+<link rel="stylesheet" href="css/shell.css?v=50">
 </head>
 <body>
 <div class="sp" id="splash" aria-hidden="true">
@@ -27,8 +27,8 @@
 <div class="sp__word"><div class="sp__wm"><span class="sp__base"><span>Lingo</span><i></i></span><span class="sp__aur"><span>Lingo</span></span><span class="sp__dot"></span></div></div></div>
 <div class="sp__cap"><span class="sp__bounce"></span><span>Preparing your workspace</span></div>
 </div>
-<script src="js/splash.js?v=40"></script>
-<script src="js/shell.js?v=40"></script>
+<script src="js/splash.js?v=50"></script>
+<script src="js/shell.js?v=50"></script>
 <div class="app">
 
 <section id="auth"><div class="alog">
@@ -38,7 +38,7 @@
 <div class="afield"><label for="em">Email</label><input id="em" type="email" placeholder="m@example.com" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
 <div class="afield"><div class="arow"><label for="pw">Password</label><button class="alnk" id="fp" type="button">Forgot your password?</button></div><input id="pw" type="password" autocomplete="current-password"><p class="ahint" id="phint" hidden>At least 6 characters.</p></div>
 <p class="err" id="ae" role="alert"></p>
-</div><div class="afoot"><button class="shiny" id="si" type="button"><span class="shiny__t" id="sit">Login</span><span class="shiny__b"></span></button><button class="agoogle" id="g" type="button">Login with Google</button><p class="alegal"><a href="legal/terms.html" target="_blank" rel="noopener">Terms</a><a href="legal/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="legal/cookies.html" target="_blank" rel="noopener">Cookies</a></p></div></div>
+</div><div class="afoot"><button data-nosound class="shiny" id="si" type="button"><span class="shiny__t" id="sit">Login</span><span class="shiny__b"></span></button><button data-nosound class="agoogle" id="g" type="button">Login with Google</button><p class="alegal"><a href="legal/terms.html" target="_blank" rel="noopener">Terms</a><a href="legal/privacy.html" target="_blank" rel="noopener">Privacy</a><a href="legal/cookies.html" target="_blank" rel="noopener">Cookies</a></p></div></div>
 </div></section>
 
 <section id="otp"><div class="alog">
@@ -108,6 +108,7 @@
 <div><span class="pf-f" id="pfacl">Accent color</span><div class="pf-sw" id="pfsw" role="radiogroup" aria-labelledby="pfacl"></div></div>
 <div><span class="pf-f" id="pfszl">Text size</span><div class="pf-seg" id="pfsz" role="radiogroup" aria-labelledby="pfszl"></div></div>
 <div class="pf-grp"><label class="pf-tg"><span>Show original under translations</span><input type="checkbox" id="both"></label></div>
+<div class="pf-grp"><label class="pf-tg"><span>Sounds</span><input type="checkbox" id="snd"></label></div>
 <div class="pf-pvw" id="pfpvw" aria-hidden="true"><div class="pf-bb">Good morning! Coffee later?<small id="pfpo" hidden>Bonjour ! Un café plus tard ?</small></div><div class="pf-bb out">Sounds great.</div></div>
 </section>
 <section class="pf-v" id="pv-notif" hidden>
@@ -148,7 +149,7 @@
 
 <section id="chat"><header><button aria-label="Back" class="ib" id="back" title="Back" data-i="left"></button><span id="cav"></span><div style="flex:1;min-width:0"><h2 id="cn"></h2><small class="mu" id="cl"></small></div><button aria-label="More" class="ib" id="mn" title="More" data-i="info"></button></header>
 <div class="msgs" id="msgs"></div><p class="mu" id="ty" hidden style="padding:0 16px 6px"></p><p class="note" id="pz" hidden>Translation is paused (monthly limit reached). Showing original messages.</p><p class="note" id="tip" hidden style="cursor:pointer">Tip: short, clear sentences translate best. Hold a message for Reply, React and Listen. (Tap here to dismiss)</p><div class="emo" id="emo"></div><div class="rp" id="rp" hidden><span id="rpt"></span><button aria-label="Cancel reply" class="ib" id="rpx" title="Cancel reply" data-i="x"></button></div><p class="note" id="bk" hidden></p>
-<div class="bar" id="bar"><button aria-label="Attach" class="ib" id="pl" title="Attach" data-i="plus"></button><input id="tx" aria-label="Message" placeholder="Message" autocomplete="off"><button aria-label="Emoji" class="ib" id="eb" title="Emoji" data-i="smile"></button><button aria-label="Send" class="ib" id="sd" style="background:var(--ac);color:#fff" title="Send" data-i="mic"></button></div></section>
+<div class="bar" id="bar"><button aria-label="Attach" class="ib" id="pl" title="Attach" data-i="plus"></button><input id="tx" aria-label="Message" placeholder="Message" autocomplete="off"><button aria-label="Emoji" class="ib" id="eb" title="Emoji" data-i="smile"></button><button data-nosound aria-label="Send" class="ib" id="sd" style="background:var(--ac);color:#fff" title="Send" data-i="mic"></button></div></section>
 <div id="empty"><img src="assets/icons/icon.svg" alt="" width="88" height="88" style="border-radius:22px"><p class="mu">Select a chat to start talking</p></div>
 </div>
 <div class="sheet" id="qr" hidden><div class="card"><div id="qrimg"></div><p class="mu" style="margin-top:14px">Friends scan this to send you a chat request. Tap anywhere to close.</p></div></div>
@@ -175,6 +176,6 @@
 <div class="pmpop" id="pmpop" hidden><div class="pmpop__in" id="pmin"></div></div>
 <script src="https://cdn.jsdelivr.net/npm/motion@11.18.2/dist/motion.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
-<script type="module" src="js/loader.js?v=40"></script>
+<script type="module" src="js/loader.js?v=50"></script>
 </body>
 </html>

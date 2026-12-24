@@ -12,7 +12,7 @@ function setAuthMode(md){amode=md;const lg=md==="login";
 
 function submitAuth(){const e=$("#em").value.trim(),p=$("#pw").value;$("#ae").style.color="";
  if(!e||!p){$("#ae").textContent=_("Enter your email and password.");return}
- (amode==="login"?signInWithEmailAndPassword(auth,e,p):createUserWithEmailAndPassword(auth,e,p)).catch(aerr)};
+ loginAt=Date.now();(amode==="login"?signInWithEmailAndPassword(auth,e,p):createUserWithEmailAndPassword(auth,e,p)).catch(aerr)};
 
 ;
 
