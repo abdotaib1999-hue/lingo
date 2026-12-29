@@ -3,28 +3,41 @@
    They can be switched off in Profile > Appearance > Sounds (saved on this device). Files are in assets/sounds/. */
 
 const SOUNDS = { login: ["login-success.mp3", 0.8], sent: ["message-sent.mp3", 0.55], del: ["message-deleted.mp3", 0.8], chat: ["new-conversation.mp3", 0.5], note: ["notification.mp3", 0.85], click: ["button-click.mp3", 0.34] };
-const snd = {};
-let loginAt = 0, knownChats = null, chatStamp = {};
+// Web Audio: every sound is downloaded and decoded once, then starts instantly (phones are slow and unreliable with <audio>).
+const bufs = {};
+let actx = null, loginAt = 0, knownChats = null, chatStamp = {};
 
-function audioFor(name) {
-  if (!snd[name]) { const a = new Audio("assets/sounds/" + SOUNDS[name][0]); a.preload = "auto"; snd[name] = a; }
-  return snd[name];
+function audioCtx() {
+  if (!actx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) actx = new AC(); }
+  return actx;
+}
+async function loadSound(name) {
+  const c = audioCtx(); if (!c || bufs[name]) return;
+  try {
+    const data = await (await fetch("assets/sounds/" + SOUNDS[name][0])).arrayBuffer();
+    bufs[name] = await new Promise((ok, no) => c.decodeAudioData(data, ok, no));
+  } catch (e) {} // no network: tried again on the next use
+}
+function startSound(name, vol) {
+  const c = actx, s = c.createBufferSource(), g = c.createGain();
+  s.buffer = bufs[name]; g.gain.value = vol || SOUNDS[name][1]; s.connect(g); g.connect(c.destination); s.start(0);
 }
 function sound(name, vol) {
   if (PR.snd === false || document.hidden || !SOUNDS[name]) return;
-  try { const a = audioFor(name); if (a._prime) return; a.volume = vol || SOUNDS[name][1]; a.currentTime = 0; const p = a.play(); if (p && p.catch) p.catch(() => {}); } catch (e) {}
+  const c = audioCtx(); if (!c) return;
+  if (!bufs[name]) { loadSound(name); return; }
+  if (c.state === "running") { startSound(name, vol); return; }
+  // Asleep (first tap, or the app was in the background): wake it, and only play if that is quick, never late.
+  const t = Date.now(), p = c.resume();
+  if (p && p.then) p.then(() => { if (Date.now() - t < 400) startSound(name, vol); }, () => {});
 }
-// Phones only allow sound after a tap: the first tap loads every sound and "unlocks" it (silently).
+// Phones only allow sound after a touch. This runs on every touch, because iPhone puts audio to sleep again after a break.
 function unlockSounds() {
-  Object.keys(SOUNDS).forEach((k) => {
-    try {
-      const a = audioFor(k); a._prime = true; a.muted = true;
-      const done = () => { try { a.pause(); a.currentTime = 0; } catch (e) {} a.muted = false; a._prime = false; };
-      const p = a.play(); if (p && p.then) p.then(done, done); else done();
-    } catch (e) {}
-  });
+  const c = audioCtx(); if (!c || c.state === "running") return;
+  try { const p = c.resume(); if (p && p.catch) p.catch(() => {}); const s = c.createBufferSource(); s.buffer = c.createBuffer(1, 1, 22050); s.connect(c.destination); s.start(0); } catch (e) {}
 }
-document.addEventListener("pointerdown", unlockSounds, { once: true, capture: true });
+["pointerdown", "touchend", "keydown"].forEach((n) => document.addEventListener(n, unlockSounds, { capture: true, passive: true }));
+Object.keys(SOUNDS).forEach(loadSound); // get them ready before the first tap
 
 // Button taps (the send button and the sign-in buttons have their own sound, so they carry data-nosound).
 document.addEventListener("click", (e) => {
