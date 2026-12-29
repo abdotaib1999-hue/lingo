@@ -3,10 +3,10 @@
 
 // After a confirmed sign-in: accept the Terms once, then load the profile and show the chat list (or the profile setup for new users).
 async function enterApp(u){
- uid=u.uid;const s=await getDoc(doc(db,"users",uid));
+ uid=u.uid;loginSound();const s=await getDoc(doc(db,"users",uid));
  if(s.exists()){me=s.data();needConsent(me)?showConsent(()=>home(),false):home()}
  else{const setup=()=>openSetup(false,{name:u.displayName||""});pendingConsent?setup():showConsent(setup,true)}
- loginSound();
+
 }
 onAuthStateChanged(auth,async u=>{
  try{
